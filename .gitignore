@@ -1,0 +1,20 @@
+# Build output and local tooling
+*.exe
+*.test
+*.out
+/coverage.out
+/.cache/
+
+# Candidate spec written by `go run ./cmd/refresh` before review
+/spec/openapi-candidate.json
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
