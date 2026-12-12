@@ -508,9 +508,9 @@ const wireKey = "x-sdk-wire-names"
 func applyOverrides(schemas map[string]S, path string) {
 	var doc struct {
 		Overrides []struct {
-			Schema, Property, Change string
-			WireName                 string `json:"wire_name"`
-			SchemaOverride           S      `json:"schema_override"`
+			Schema, Within, Property, Change string
+			WireName                         string `json:"wire_name"`
+			SchemaOverride                   S      `json:"schema_override"`
 		}
 	}
 	raw, err := os.ReadFile(path)
@@ -528,6 +528,20 @@ func applyOverrides(schemas map[string]S, path string) {
 		// The property may be declared by the schema itself or by one of its
 		// inline allOf branches; $ref branches are shared components and are
 		// never edited for another schema's override.
+		// within: the property lives on an inline object at a dot-separated
+		// property path (an array descends into its items).
+		if o.Within != "" {
+			for _, step := range strings.Split(o.Within, ".") {
+				next := obj(obj(s["properties"])[step])
+				if str(next["type"]) == "array" {
+					next = obj(next["items"])
+				}
+				if next == nil || str(next["$ref"]) != "" {
+					panic("spec override within path is not inline: " + o.Schema + "." + o.Within)
+				}
+				s = next
+			}
+		}
 		targets := []S{s}
 		if a, ok := s["allOf"].([]any); ok {
 			for _, b := range a {

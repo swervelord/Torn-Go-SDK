@@ -79,7 +79,7 @@ func countCached() int {
 
 func TestInventoryCounts(t *testing.T) {
 	inv := inventory(t)
-	want := map[string]int{"exact operations": 249, "component schemas": 775, "capability-selection helpers": 214, "routing selections": 212, "selection aliases": 2, "paginated operations": 71, "CSV operations": 3, "shared conformance scenarios": 33, "untyped spec fields": 2, "operations with upstream caches": 15}
+	want := map[string]int{"exact operations": 250, "component schemas": 786, "capability-selection helpers": 215, "routing selections": 213, "selection aliases": 2, "paginated operations": 72, "CSV operations": 3, "shared conformance scenarios": 33, "untyped spec fields": 2, "operations with upstream caches": 15}
 	for k, v := range want {
 		if inv[k] != v {
 			t.Errorf("inventory %s = %d, want %d", k, inv[k], v)

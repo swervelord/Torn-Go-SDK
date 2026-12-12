@@ -878,6 +878,1206 @@ func (v ApiError) WhichName() string {
 	return ""
 }
 
+// ApiError400 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError400 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError400) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError400", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError400) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError400) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError400) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError400) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError400) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorWrongFields); it fails when Matches(1) is false.
+func (v ApiError400) AsVariant1() (ErrorWrongFields, error) {
+	var out ErrorWrongFields
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError400", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant1 builds a ApiError400 from variant 1 (ErrorWrongFields); it fails when the value would decode as another variant.
+func NewApiError400Variant1(value ErrorWrongFields) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError400", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorIncorrectCategory); it fails when Matches(2) is false.
+func (v ApiError400) AsVariant2() (ErrorIncorrectCategory, error) {
+	var out ErrorIncorrectCategory
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError400", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant2 builds a ApiError400 from variant 2 (ErrorIncorrectCategory); it fails when the value would decode as another variant.
+func NewApiError400Variant2(value ErrorIncorrectCategory) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError400", 2, data)
+	}
+	return out, err
+}
+
+// AsVariant3 decodes variant 3 (ErrorOnlyAvailableInApiV1); it fails when Matches(3) is false.
+func (v ApiError400) AsVariant3() (ErrorOnlyAvailableInApiV1, error) {
+	var out ErrorOnlyAvailableInApiV1
+	if !v.match.Has(2) {
+		return out, contract.NotVariant("ApiError400", 3, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant3 builds a ApiError400 from variant 3 (ErrorOnlyAvailableInApiV1); it fails when the value would decode as another variant.
+func NewApiError400Variant3(value ErrorOnlyAvailableInApiV1) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(2) {
+		err = contract.NotVariant("ApiError400", 3, data)
+	}
+	return out, err
+}
+
+// AsVariant4 decodes variant 4 (ErrorOnlyAvailableInApiV2); it fails when Matches(4) is false.
+func (v ApiError400) AsVariant4() (ErrorOnlyAvailableInApiV2, error) {
+	var out ErrorOnlyAvailableInApiV2
+	if !v.match.Has(3) {
+		return out, contract.NotVariant("ApiError400", 4, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant4 builds a ApiError400 from variant 4 (ErrorOnlyAvailableInApiV2); it fails when the value would decode as another variant.
+func NewApiError400Variant4(value ErrorOnlyAvailableInApiV2) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(3) {
+		err = contract.NotVariant("ApiError400", 4, data)
+	}
+	return out, err
+}
+
+// AsVariant5 decodes variant 5 (ErrorInvalidStatRequested); it fails when Matches(5) is false.
+func (v ApiError400) AsVariant5() (ErrorInvalidStatRequested, error) {
+	var out ErrorInvalidStatRequested
+	if !v.match.Has(4) {
+		return out, contract.NotVariant("ApiError400", 5, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant5 builds a ApiError400 from variant 5 (ErrorInvalidStatRequested); it fails when the value would decode as another variant.
+func NewApiError400Variant5(value ErrorInvalidStatRequested) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(4) {
+		err = contract.NotVariant("ApiError400", 5, data)
+	}
+	return out, err
+}
+
+// AsVariant6 decodes variant 6 (ErrorOnlyCategoryOrStatsAllowed); it fails when Matches(6) is false.
+func (v ApiError400) AsVariant6() (ErrorOnlyCategoryOrStatsAllowed, error) {
+	var out ErrorOnlyCategoryOrStatsAllowed
+	if !v.match.Has(5) {
+		return out, contract.NotVariant("ApiError400", 6, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant6 builds a ApiError400 from variant 6 (ErrorOnlyCategoryOrStatsAllowed); it fails when the value would decode as another variant.
+func NewApiError400Variant6(value ErrorOnlyCategoryOrStatsAllowed) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(5) {
+		err = contract.NotVariant("ApiError400", 6, data)
+	}
+	return out, err
+}
+
+// AsVariant7 decodes variant 7 (ErrorIncorrectLogId); it fails when Matches(7) is false.
+func (v ApiError400) AsVariant7() (ErrorIncorrectLogId, error) {
+	var out ErrorIncorrectLogId
+	if !v.match.Has(6) {
+		return out, contract.NotVariant("ApiError400", 7, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant7 builds a ApiError400 from variant 7 (ErrorIncorrectLogId); it fails when the value would decode as another variant.
+func NewApiError400Variant7(value ErrorIncorrectLogId) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(6) {
+		err = contract.NotVariant("ApiError400", 7, data)
+	}
+	return out, err
+}
+
+// AsVariant8 decodes variant 8 (ErrorCategorySelectionUnavailableForInteractionLogs); it fails when Matches(8) is false.
+func (v ApiError400) AsVariant8() (ErrorCategorySelectionUnavailableForInteractionLogs, error) {
+	var out ErrorCategorySelectionUnavailableForInteractionLogs
+	if !v.match.Has(7) {
+		return out, contract.NotVariant("ApiError400", 8, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError400Variant8 builds a ApiError400 from variant 8 (ErrorCategorySelectionUnavailableForInteractionLogs); it fails when the value would decode as another variant.
+func NewApiError400Variant8(value ErrorCategorySelectionUnavailableForInteractionLogs) (ApiError400, error) {
+	var out ApiError400
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(7) {
+		err = contract.NotVariant("ApiError400", 8, data)
+	}
+	return out, err
+}
+
+var apiError400VariantNames = [...]string{"ErrorWrongFields", "ErrorIncorrectCategory", "ErrorOnlyAvailableInApiV1", "ErrorOnlyAvailableInApiV2", "ErrorInvalidStatRequested", "ErrorOnlyCategoryOrStatsAllowed", "ErrorIncorrectLogId", "ErrorCategorySelectionUnavailableForInteractionLogs"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError400) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError400VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError401 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError401 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError401) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError401", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError401) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError401) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError401) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError401) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError401) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorKeyEmpty); it fails when Matches(1) is false.
+func (v ApiError401) AsVariant1() (ErrorKeyEmpty, error) {
+	var out ErrorKeyEmpty
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError401", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError401Variant1 builds a ApiError401 from variant 1 (ErrorKeyEmpty); it fails when the value would decode as another variant.
+func NewApiError401Variant1(value ErrorKeyEmpty) (ApiError401, error) {
+	var out ApiError401
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError401", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorIncorrectKey); it fails when Matches(2) is false.
+func (v ApiError401) AsVariant2() (ErrorIncorrectKey, error) {
+	var out ErrorIncorrectKey
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError401", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError401Variant2 builds a ApiError401 from variant 2 (ErrorIncorrectKey); it fails when the value would decode as another variant.
+func NewApiError401Variant2(value ErrorIncorrectKey) (ApiError401, error) {
+	var out ApiError401
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError401", 2, data)
+	}
+	return out, err
+}
+
+var apiError401VariantNames = [...]string{"ErrorKeyEmpty", "ErrorIncorrectKey"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError401) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError401VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError403 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError403 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError403) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError403", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError403) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError403) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError403) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError403) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError403) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorIncorrectIdEntityRelation); it fails when Matches(1) is false.
+func (v ApiError403) AsVariant1() (ErrorIncorrectIdEntityRelation, error) {
+	var out ErrorIncorrectIdEntityRelation
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError403", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant1 builds a ApiError403 from variant 1 (ErrorIncorrectIdEntityRelation); it fails when the value would decode as another variant.
+func NewApiError403Variant1(value ErrorIncorrectIdEntityRelation) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError403", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorIpBlocked); it fails when Matches(2) is false.
+func (v ApiError403) AsVariant2() (ErrorIpBlocked, error) {
+	var out ErrorIpBlocked
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError403", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant2 builds a ApiError403 from variant 2 (ErrorIpBlocked); it fails when the value would decode as another variant.
+func NewApiError403Variant2(value ErrorIpBlocked) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError403", 2, data)
+	}
+	return out, err
+}
+
+// AsVariant3 decodes variant 3 (ErrorKeyOwnerInFederalJail); it fails when Matches(3) is false.
+func (v ApiError403) AsVariant3() (ErrorKeyOwnerInFederalJail, error) {
+	var out ErrorKeyOwnerInFederalJail
+	if !v.match.Has(2) {
+		return out, contract.NotVariant("ApiError403", 3, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant3 builds a ApiError403 from variant 3 (ErrorKeyOwnerInFederalJail); it fails when the value would decode as another variant.
+func NewApiError403Variant3(value ErrorKeyOwnerInFederalJail) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(2) {
+		err = contract.NotVariant("ApiError403", 3, data)
+	}
+	return out, err
+}
+
+// AsVariant4 decodes variant 4 (ErrorKeyTemporaryDisabled); it fails when Matches(4) is false.
+func (v ApiError403) AsVariant4() (ErrorKeyTemporaryDisabled, error) {
+	var out ErrorKeyTemporaryDisabled
+	if !v.match.Has(3) {
+		return out, contract.NotVariant("ApiError403", 4, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant4 builds a ApiError403 from variant 4 (ErrorKeyTemporaryDisabled); it fails when the value would decode as another variant.
+func NewApiError403Variant4(value ErrorKeyTemporaryDisabled) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(3) {
+		err = contract.NotVariant("ApiError403", 4, data)
+	}
+	return out, err
+}
+
+// AsVariant5 decodes variant 5 (ErrorLogUnavailable); it fails when Matches(5) is false.
+func (v ApiError403) AsVariant5() (ErrorLogUnavailable, error) {
+	var out ErrorLogUnavailable
+	if !v.match.Has(4) {
+		return out, contract.NotVariant("ApiError403", 5, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant5 builds a ApiError403 from variant 5 (ErrorLogUnavailable); it fails when the value would decode as another variant.
+func NewApiError403Variant5(value ErrorLogUnavailable) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(4) {
+		err = contract.NotVariant("ApiError403", 5, data)
+	}
+	return out, err
+}
+
+// AsVariant6 decodes variant 6 (ErrorAccessLevelTooLow); it fails when Matches(6) is false.
+func (v ApiError403) AsVariant6() (ErrorAccessLevelTooLow, error) {
+	var out ErrorAccessLevelTooLow
+	if !v.match.Has(5) {
+		return out, contract.NotVariant("ApiError403", 6, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant6 builds a ApiError403 from variant 6 (ErrorAccessLevelTooLow); it fails when the value would decode as another variant.
+func NewApiError403Variant6(value ErrorAccessLevelTooLow) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(5) {
+		err = contract.NotVariant("ApiError403", 6, data)
+	}
+	return out, err
+}
+
+// AsVariant7 decodes variant 7 (ErrorApiKeyPaused); it fails when Matches(7) is false.
+func (v ApiError403) AsVariant7() (ErrorApiKeyPaused, error) {
+	var out ErrorApiKeyPaused
+	if !v.match.Has(6) {
+		return out, contract.NotVariant("ApiError403", 7, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError403Variant7 builds a ApiError403 from variant 7 (ErrorApiKeyPaused); it fails when the value would decode as another variant.
+func NewApiError403Variant7(value ErrorApiKeyPaused) (ApiError403, error) {
+	var out ApiError403
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(6) {
+		err = contract.NotVariant("ApiError403", 7, data)
+	}
+	return out, err
+}
+
+var apiError403VariantNames = [...]string{"ErrorIncorrectIdEntityRelation", "ErrorIpBlocked", "ErrorKeyOwnerInFederalJail", "ErrorKeyTemporaryDisabled", "ErrorLogUnavailable", "ErrorAccessLevelTooLow", "ErrorApiKeyPaused"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError403) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError403VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError404 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError404 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError404) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError404", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError404) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError404) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError404) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError404) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError404) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorWrongType); it fails when Matches(1) is false.
+func (v ApiError404) AsVariant1() (ErrorWrongType, error) {
+	var out ErrorWrongType
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError404", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError404Variant1 builds a ApiError404 from variant 1 (ErrorWrongType); it fails when the value would decode as another variant.
+func NewApiError404Variant1(value ErrorWrongType) (ApiError404, error) {
+	var out ApiError404
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError404", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorIncorrectId); it fails when Matches(2) is false.
+func (v ApiError404) AsVariant2() (ErrorIncorrectId, error) {
+	var out ErrorIncorrectId
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError404", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError404Variant2 builds a ApiError404 from variant 2 (ErrorIncorrectId); it fails when the value would decode as another variant.
+func NewApiError404Variant2(value ErrorIncorrectId) (ApiError404, error) {
+	var out ApiError404
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError404", 2, data)
+	}
+	return out, err
+}
+
+// AsVariant3 decodes variant 3 (ErrorFileDoesNotExist); it fails when Matches(3) is false.
+func (v ApiError404) AsVariant3() (ErrorFileDoesNotExist, error) {
+	var out ErrorFileDoesNotExist
+	if !v.match.Has(2) {
+		return out, contract.NotVariant("ApiError404", 3, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError404Variant3 builds a ApiError404 from variant 3 (ErrorFileDoesNotExist); it fails when the value would decode as another variant.
+func NewApiError404Variant3(value ErrorFileDoesNotExist) (ApiError404, error) {
+	var out ApiError404
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(2) {
+		err = contract.NotVariant("ApiError404", 3, data)
+	}
+	return out, err
+}
+
+// AsVariant4 decodes variant 4 (ErrorCityStatsCronFailed); it fails when Matches(4) is false.
+func (v ApiError404) AsVariant4() (ErrorCityStatsCronFailed, error) {
+	var out ErrorCityStatsCronFailed
+	if !v.match.Has(3) {
+		return out, contract.NotVariant("ApiError404", 4, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError404Variant4 builds a ApiError404 from variant 4 (ErrorCityStatsCronFailed); it fails when the value would decode as another variant.
+func NewApiError404Variant4(value ErrorCityStatsCronFailed) (ApiError404, error) {
+	var out ApiError404
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(3) {
+		err = contract.NotVariant("ApiError404", 4, data)
+	}
+	return out, err
+}
+
+// AsVariant5 decodes variant 5 (ErrorNoCompetitionAvailable); it fails when Matches(5) is false.
+func (v ApiError404) AsVariant5() (ErrorNoCompetitionAvailable, error) {
+	var out ErrorNoCompetitionAvailable
+	if !v.match.Has(4) {
+		return out, contract.NotVariant("ApiError404", 5, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError404Variant5 builds a ApiError404 from variant 5 (ErrorNoCompetitionAvailable); it fails when the value would decode as another variant.
+func NewApiError404Variant5(value ErrorNoCompetitionAvailable) (ApiError404, error) {
+	var out ApiError404
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(4) {
+		err = contract.NotVariant("ApiError404", 5, data)
+	}
+	return out, err
+}
+
+var apiError404VariantNames = [...]string{"ErrorWrongType", "ErrorIncorrectId", "ErrorFileDoesNotExist", "ErrorCityStatsCronFailed", "ErrorNoCompetitionAvailable"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError404) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError404VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError409 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError409 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError409) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError409", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError409) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError409) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError409) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError409) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError409) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorMustMigrateToCrimesV2); it fails when Matches(1) is false.
+func (v ApiError409) AsVariant1() (ErrorMustMigrateToCrimesV2, error) {
+	var out ErrorMustMigrateToCrimesV2
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError409", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError409Variant1 builds a ApiError409 from variant 1 (ErrorMustMigrateToCrimesV2); it fails when the value would decode as another variant.
+func NewApiError409Variant1(value ErrorMustMigrateToCrimesV2) (ApiError409, error) {
+	var out ApiError409
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError409", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorRaceNotFinished); it fails when Matches(2) is false.
+func (v ApiError409) AsVariant2() (ErrorRaceNotFinished, error) {
+	var out ErrorRaceNotFinished
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError409", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError409Variant2 builds a ApiError409 from variant 2 (ErrorRaceNotFinished); it fails when the value would decode as another variant.
+func NewApiError409Variant2(value ErrorRaceNotFinished) (ApiError409, error) {
+	var out ApiError409
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError409", 2, data)
+	}
+	return out, err
+}
+
+// AsVariant3 decodes variant 3 (ErrorMustMigrateToOrganizedCrimesV2); it fails when Matches(3) is false.
+func (v ApiError409) AsVariant3() (ErrorMustMigrateToOrganizedCrimesV2, error) {
+	var out ErrorMustMigrateToOrganizedCrimesV2
+	if !v.match.Has(2) {
+		return out, contract.NotVariant("ApiError409", 3, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError409Variant3 builds a ApiError409 from variant 3 (ErrorMustMigrateToOrganizedCrimesV2); it fails when the value would decode as another variant.
+func NewApiError409Variant3(value ErrorMustMigrateToOrganizedCrimesV2) (ApiError409, error) {
+	var out ApiError409
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(2) {
+		err = contract.NotVariant("ApiError409", 3, data)
+	}
+	return out, err
+}
+
+// AsVariant4 decodes variant 4 (ErrorEndpointClosedUntilAttackingPeriod); it fails when Matches(4) is false.
+func (v ApiError409) AsVariant4() (ErrorEndpointClosedUntilAttackingPeriod, error) {
+	var out ErrorEndpointClosedUntilAttackingPeriod
+	if !v.match.Has(3) {
+		return out, contract.NotVariant("ApiError409", 4, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError409Variant4 builds a ApiError409 from variant 4 (ErrorEndpointClosedUntilAttackingPeriod); it fails when the value would decode as another variant.
+func NewApiError409Variant4(value ErrorEndpointClosedUntilAttackingPeriod) (ApiError409, error) {
+	var out ApiError409
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(3) {
+		err = contract.NotVariant("ApiError409", 4, data)
+	}
+	return out, err
+}
+
+var apiError409VariantNames = [...]string{"ErrorMustMigrateToCrimesV2", "ErrorRaceNotFinished", "ErrorMustMigrateToOrganizedCrimesV2", "ErrorEndpointClosedUntilAttackingPeriod"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError409) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError409VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError429 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError429 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError429) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError429", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError429) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError429) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError429) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError429) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError429) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorTooManyRequests); it fails when Matches(1) is false.
+func (v ApiError429) AsVariant1() (ErrorTooManyRequests, error) {
+	var out ErrorTooManyRequests
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError429", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError429Variant1 builds a ApiError429 from variant 1 (ErrorTooManyRequests); it fails when the value would decode as another variant.
+func NewApiError429Variant1(value ErrorTooManyRequests) (ApiError429, error) {
+	var out ApiError429
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError429", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorKeyChangeCooldown); it fails when Matches(2) is false.
+func (v ApiError429) AsVariant2() (ErrorKeyChangeCooldown, error) {
+	var out ErrorKeyChangeCooldown
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError429", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError429Variant2 builds a ApiError429 from variant 2 (ErrorKeyChangeCooldown); it fails when the value would decode as another variant.
+func NewApiError429Variant2(value ErrorKeyChangeCooldown) (ApiError429, error) {
+	var out ApiError429
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError429", 2, data)
+	}
+	return out, err
+}
+
+// AsVariant3 decodes variant 3 (ErrorDailyReadLimitReached); it fails when Matches(3) is false.
+func (v ApiError429) AsVariant3() (ErrorDailyReadLimitReached, error) {
+	var out ErrorDailyReadLimitReached
+	if !v.match.Has(2) {
+		return out, contract.NotVariant("ApiError429", 3, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError429Variant3 builds a ApiError429 from variant 3 (ErrorDailyReadLimitReached); it fails when the value would decode as another variant.
+func NewApiError429Variant3(value ErrorDailyReadLimitReached) (ApiError429, error) {
+	var out ApiError429
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(2) {
+		err = contract.NotVariant("ApiError429", 3, data)
+	}
+	return out, err
+}
+
+var apiError429VariantNames = [...]string{"ErrorTooManyRequests", "ErrorKeyChangeCooldown", "ErrorDailyReadLimitReached"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError429) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError429VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError500 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError500 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError500) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError500", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError500) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError500) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError500) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError500) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError500) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorUnknown); it fails when Matches(1) is false.
+func (v ApiError500) AsVariant1() (ErrorUnknown, error) {
+	var out ErrorUnknown
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError500", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError500Variant1 builds a ApiError500 from variant 1 (ErrorUnknown); it fails when the value would decode as another variant.
+func NewApiError500Variant1(value ErrorUnknown) (ApiError500, error) {
+	var out ApiError500
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError500", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorKeyReadError); it fails when Matches(2) is false.
+func (v ApiError500) AsVariant2() (ErrorKeyReadError, error) {
+	var out ErrorKeyReadError
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError500", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError500Variant2 builds a ApiError500 from variant 2 (ErrorKeyReadError); it fails when the value would decode as another variant.
+func NewApiError500Variant2(value ErrorKeyReadError) (ApiError500, error) {
+	var out ApiError500
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError500", 2, data)
+	}
+	return out, err
+}
+
+// AsVariant3 decodes variant 3 (ErrorBackendError); it fails when Matches(3) is false.
+func (v ApiError500) AsVariant3() (ErrorBackendError, error) {
+	var out ErrorBackendError
+	if !v.match.Has(2) {
+		return out, contract.NotVariant("ApiError500", 3, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError500Variant3 builds a ApiError500 from variant 3 (ErrorBackendError); it fails when the value would decode as another variant.
+func NewApiError500Variant3(value ErrorBackendError) (ApiError500, error) {
+	var out ApiError500
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(2) {
+		err = contract.NotVariant("ApiError500", 3, data)
+	}
+	return out, err
+}
+
+var apiError500VariantNames = [...]string{"ErrorUnknown", "ErrorKeyReadError", "ErrorBackendError"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError500) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError500VariantNames[i-1]
+	}
+	return ""
+}
+
+// ApiError503 is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ApiError503 struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ApiError503) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ApiError503", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ApiError503) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ApiError503) RawJSON() json.RawMessage { return append(json.RawMessage(nil), v.raw...) }
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ApiError503) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ApiError503) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ApiError503) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (ErrorApiDisabled); it fails when Matches(1) is false.
+func (v ApiError503) AsVariant1() (ErrorApiDisabled, error) {
+	var out ErrorApiDisabled
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ApiError503", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError503Variant1 builds a ApiError503 from variant 1 (ErrorApiDisabled); it fails when the value would decode as another variant.
+func NewApiError503Variant1(value ErrorApiDisabled) (ApiError503, error) {
+	var out ApiError503
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ApiError503", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (ErrorClosedTemporarily); it fails when Matches(2) is false.
+func (v ApiError503) AsVariant2() (ErrorClosedTemporarily, error) {
+	var out ErrorClosedTemporarily
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ApiError503", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewApiError503Variant2 builds a ApiError503 from variant 2 (ErrorClosedTemporarily); it fails when the value would decode as another variant.
+func NewApiError503Variant2(value ErrorClosedTemporarily) (ApiError503, error) {
+	var out ApiError503
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ApiError503", 2, data)
+	}
+	return out, err
+}
+
+var apiError503VariantNames = [...]string{"ErrorApiDisabled", "ErrorClosedTemporarily"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ApiError503) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return apiError503VariantNames[i-1]
+	}
+	return ""
+}
+
 // ApiFiltersAttacksRevivesEnum is generated from the pinned official Torn contract.
 type ApiFiltersAttacksRevivesEnum string
 
@@ -11409,6 +12609,8 @@ func (v FactionCrimeReward) MarshalJSON() ([]byte, error) {
 type FactionCrimeRewardItem struct {
 	ID       ItemId `json:"id"`
 	Quantity int64  `json:"quantity"`
+	// Uids may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	Uids Optional[[]ItemUid] `json:"uids"`
 	// AdditionalProperties keeps undocumented members byte-for-byte.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
@@ -11437,6 +12639,12 @@ func (v *FactionCrimeRewardItem) UnmarshalJSON(data []byte) error {
 	} else {
 		return contract.Missing("quantity")
 	}
+	if raw, ok := fields["uids"]; ok {
+		if err := contract.DecodeInto(raw, &out.Uids); err != nil {
+			return contract.At(err, "uids")
+		}
+		delete(fields, "uids")
+	}
 	out.AdditionalProperties = fields
 	*v = FactionCrimeRewardItem(out)
 	return nil
@@ -11444,7 +12652,7 @@ func (v *FactionCrimeRewardItem) UnmarshalJSON(data []byte) error {
 
 // MarshalJSON writes documented and additional members.
 func (v FactionCrimeRewardItem) MarshalJSON() ([]byte, error) {
-	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+2)
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+3)
 	for k, x := range v.AdditionalProperties {
 		fields[k] = x
 	}
@@ -11460,6 +12668,13 @@ func (v FactionCrimeRewardItem) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	fields["quantity"] = data
+	if v.Uids.Present {
+		data, err = json.Marshal(v.Uids)
+		if err != nil {
+			return nil, err
+		}
+		fields["uids"] = data
+	}
 	return json.Marshal(fields)
 }
 
@@ -24136,6 +25351,318 @@ func (v ForumPostsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(fields)
 }
 
+// ForumSearchPost is generated from the pinned official Torn contract.
+type ForumSearchPost struct {
+	Author       ForumThreadAuthor           `json:"author"`
+	Content      string                      `json:"content"`
+	CreatedTime  int64                       `json:"created_time"`
+	Dislikes     int64                       `json:"dislikes"`
+	EditedBy     ForumSearchPostEditedBy     `json:"edited_by"`
+	ForumId      ForumId                     `json:"forum_id"`
+	HasQuote     bool                        `json:"has_quote"`
+	ID           ForumPostId                 `json:"id"`
+	IsEdited     bool                        `json:"is_edited"`
+	IsLegacy     bool                        `json:"is_legacy"`
+	IsPinned     bool                        `json:"is_pinned"`
+	IsTopic      bool                        `json:"is_topic"`
+	Likes        int64                       `json:"likes"`
+	QuotedPostId ForumSearchPostQuotedPostId `json:"quoted_post_id"`
+	ThreadId     ForumThreadId               `json:"thread_id"`
+	ThreadTitle  string                      `json:"thread_title"`
+	// AdditionalProperties keeps undocumented members byte-for-byte.
+	AdditionalProperties map[string]json.RawMessage `json:"-"`
+}
+
+// UnmarshalJSON decodes tolerantly: undocumented members are kept and enum values are open.
+func (v *ForumSearchPost) UnmarshalJSON(data []byte) error {
+	fields, err := contract.SplitObject(data)
+	if err != nil {
+		return err
+	}
+	type plain ForumSearchPost
+	var out plain
+	if raw, ok := fields["author"]; ok {
+		if err := contract.DecodeInto(raw, &out.Author); err != nil {
+			return contract.At(err, "author")
+		}
+		delete(fields, "author")
+	} else {
+		return contract.Missing("author")
+	}
+	if raw, ok := fields["content"]; ok {
+		if err := contract.DecodeString(raw, &out.Content); err != nil {
+			return contract.At(err, "content")
+		}
+		delete(fields, "content")
+	} else {
+		return contract.Missing("content")
+	}
+	if raw, ok := fields["created_time"]; ok {
+		if err := contract.DecodeInt(raw, &out.CreatedTime); err != nil {
+			return contract.At(err, "created_time")
+		}
+		delete(fields, "created_time")
+	} else {
+		return contract.Missing("created_time")
+	}
+	if raw, ok := fields["dislikes"]; ok {
+		if err := contract.DecodeInt(raw, &out.Dislikes); err != nil {
+			return contract.At(err, "dislikes")
+		}
+		delete(fields, "dislikes")
+	} else {
+		return contract.Missing("dislikes")
+	}
+	if raw, ok := fields["edited_by"]; ok {
+		if err := contract.DecodeInto(raw, &out.EditedBy); err != nil {
+			return contract.At(err, "edited_by")
+		}
+		delete(fields, "edited_by")
+	} else {
+		return contract.Missing("edited_by")
+	}
+	if raw, ok := fields["forum_id"]; ok {
+		if err := contract.DecodeInt(raw, (*int64)(&out.ForumId)); err != nil {
+			return contract.At(err, "forum_id")
+		}
+		delete(fields, "forum_id")
+	} else {
+		return contract.Missing("forum_id")
+	}
+	if raw, ok := fields["has_quote"]; ok {
+		if err := contract.DecodeBool(raw, &out.HasQuote); err != nil {
+			return contract.At(err, "has_quote")
+		}
+		delete(fields, "has_quote")
+	} else {
+		return contract.Missing("has_quote")
+	}
+	if raw, ok := fields["id"]; ok {
+		if err := contract.DecodeInt(raw, (*int64)(&out.ID)); err != nil {
+			return contract.At(err, "id")
+		}
+		delete(fields, "id")
+	} else {
+		return contract.Missing("id")
+	}
+	if raw, ok := fields["is_edited"]; ok {
+		if err := contract.DecodeBool(raw, &out.IsEdited); err != nil {
+			return contract.At(err, "is_edited")
+		}
+		delete(fields, "is_edited")
+	} else {
+		return contract.Missing("is_edited")
+	}
+	if raw, ok := fields["is_legacy"]; ok {
+		if err := contract.DecodeBool(raw, &out.IsLegacy); err != nil {
+			return contract.At(err, "is_legacy")
+		}
+		delete(fields, "is_legacy")
+	} else {
+		return contract.Missing("is_legacy")
+	}
+	if raw, ok := fields["is_pinned"]; ok {
+		if err := contract.DecodeBool(raw, &out.IsPinned); err != nil {
+			return contract.At(err, "is_pinned")
+		}
+		delete(fields, "is_pinned")
+	} else {
+		return contract.Missing("is_pinned")
+	}
+	if raw, ok := fields["is_topic"]; ok {
+		if err := contract.DecodeBool(raw, &out.IsTopic); err != nil {
+			return contract.At(err, "is_topic")
+		}
+		delete(fields, "is_topic")
+	} else {
+		return contract.Missing("is_topic")
+	}
+	if raw, ok := fields["likes"]; ok {
+		if err := contract.DecodeInt(raw, &out.Likes); err != nil {
+			return contract.At(err, "likes")
+		}
+		delete(fields, "likes")
+	} else {
+		return contract.Missing("likes")
+	}
+	if raw, ok := fields["quoted_post_id"]; ok {
+		if err := contract.DecodeInto(raw, &out.QuotedPostId); err != nil {
+			return contract.At(err, "quoted_post_id")
+		}
+		delete(fields, "quoted_post_id")
+	} else {
+		return contract.Missing("quoted_post_id")
+	}
+	if raw, ok := fields["thread_id"]; ok {
+		if err := contract.DecodeInt(raw, (*int64)(&out.ThreadId)); err != nil {
+			return contract.At(err, "thread_id")
+		}
+		delete(fields, "thread_id")
+	} else {
+		return contract.Missing("thread_id")
+	}
+	if raw, ok := fields["thread_title"]; ok {
+		if err := contract.DecodeString(raw, &out.ThreadTitle); err != nil {
+			return contract.At(err, "thread_title")
+		}
+		delete(fields, "thread_title")
+	} else {
+		return contract.Missing("thread_title")
+	}
+	out.AdditionalProperties = fields
+	*v = ForumSearchPost(out)
+	return nil
+}
+
+// MarshalJSON writes documented and additional members.
+func (v ForumSearchPost) MarshalJSON() ([]byte, error) {
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+16)
+	for k, x := range v.AdditionalProperties {
+		fields[k] = x
+	}
+	var data []byte
+	var err error
+	data, err = json.Marshal(v.Author)
+	if err != nil {
+		return nil, err
+	}
+	fields["author"] = data
+	data, err = json.Marshal(v.Content)
+	if err != nil {
+		return nil, err
+	}
+	fields["content"] = data
+	data, err = json.Marshal(v.CreatedTime)
+	if err != nil {
+		return nil, err
+	}
+	fields["created_time"] = data
+	data, err = json.Marshal(v.Dislikes)
+	if err != nil {
+		return nil, err
+	}
+	fields["dislikes"] = data
+	data, err = json.Marshal(v.EditedBy)
+	if err != nil {
+		return nil, err
+	}
+	fields["edited_by"] = data
+	data, err = json.Marshal(v.ForumId)
+	if err != nil {
+		return nil, err
+	}
+	fields["forum_id"] = data
+	data, err = json.Marshal(v.HasQuote)
+	if err != nil {
+		return nil, err
+	}
+	fields["has_quote"] = data
+	data, err = json.Marshal(v.ID)
+	if err != nil {
+		return nil, err
+	}
+	fields["id"] = data
+	data, err = json.Marshal(v.IsEdited)
+	if err != nil {
+		return nil, err
+	}
+	fields["is_edited"] = data
+	data, err = json.Marshal(v.IsLegacy)
+	if err != nil {
+		return nil, err
+	}
+	fields["is_legacy"] = data
+	data, err = json.Marshal(v.IsPinned)
+	if err != nil {
+		return nil, err
+	}
+	fields["is_pinned"] = data
+	data, err = json.Marshal(v.IsTopic)
+	if err != nil {
+		return nil, err
+	}
+	fields["is_topic"] = data
+	data, err = json.Marshal(v.Likes)
+	if err != nil {
+		return nil, err
+	}
+	fields["likes"] = data
+	data, err = json.Marshal(v.QuotedPostId)
+	if err != nil {
+		return nil, err
+	}
+	fields["quoted_post_id"] = data
+	data, err = json.Marshal(v.ThreadId)
+	if err != nil {
+		return nil, err
+	}
+	fields["thread_id"] = data
+	data, err = json.Marshal(v.ThreadTitle)
+	if err != nil {
+		return nil, err
+	}
+	fields["thread_title"] = data
+	return json.Marshal(fields)
+}
+
+// ForumSearchResponse is generated from the pinned official Torn contract.
+type ForumSearchResponse struct {
+	Metadata RequestMetadataWithLinksAndTotal `json:"_metadata"`
+	Search   []ForumSearchPost                `json:"search"`
+	// AdditionalProperties keeps undocumented members byte-for-byte.
+	AdditionalProperties map[string]json.RawMessage `json:"-"`
+}
+
+// UnmarshalJSON decodes tolerantly: undocumented members are kept and enum values are open.
+func (v *ForumSearchResponse) UnmarshalJSON(data []byte) error {
+	fields, err := contract.SplitObject(data)
+	if err != nil {
+		return err
+	}
+	type plain ForumSearchResponse
+	var out plain
+	if raw, ok := fields["_metadata"]; ok {
+		if err := contract.DecodeInto(raw, &out.Metadata); err != nil {
+			return contract.At(err, "_metadata")
+		}
+		delete(fields, "_metadata")
+	} else {
+		return contract.Missing("_metadata")
+	}
+	if raw, ok := fields["search"]; ok {
+		if err := contract.DecodeInto(raw, &out.Search); err != nil {
+			return contract.At(err, "search")
+		}
+		delete(fields, "search")
+	} else {
+		return contract.Missing("search")
+	}
+	out.AdditionalProperties = fields
+	*v = ForumSearchResponse(out)
+	return nil
+}
+
+// MarshalJSON writes documented and additional members.
+func (v ForumSearchResponse) MarshalJSON() ([]byte, error) {
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+2)
+	for k, x := range v.AdditionalProperties {
+		fields[k] = x
+	}
+	var data []byte
+	var err error
+	data, err = json.Marshal(v.Metadata)
+	if err != nil {
+		return nil, err
+	}
+	fields["_metadata"] = data
+	data, err = json.Marshal(v.Search)
+	if err != nil {
+		return nil, err
+	}
+	fields["search"] = data
+	return json.Marshal(fields)
+}
+
 // ForumSelectionName is generated from the pinned official Torn contract.
 // Which reports the matching variant and AsVariantN decodes it.
 type ForumSelectionName struct {
@@ -26482,6 +28009,57 @@ func (v KeyInfoResponse) MarshalJSON() ([]byte, error) {
 	}
 	fields["info"] = data
 	return json.Marshal(fields)
+}
+
+// KeyLogParameterNameEnum is generated from the pinned official Torn contract.
+type KeyLogParameterNameEnum string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *KeyLogParameterNameEnum) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known KeyLogParameterNameEnum values. Other values decode too; see IsKnown.
+const (
+	KeyLogParameterNameEnumBonus     KeyLogParameterNameEnum = "bonus"
+	KeyLogParameterNameEnumCache     KeyLogParameterNameEnum = "cache"
+	KeyLogParameterNameEnumCat       KeyLogParameterNameEnum = "cat"
+	KeyLogParameterNameEnumCursor    KeyLogParameterNameEnum = "cursor"
+	KeyLogParameterNameEnumFilters   KeyLogParameterNameEnum = "filters"
+	KeyLogParameterNameEnumFrom      KeyLogParameterNameEnum = "from"
+	KeyLogParameterNameEnumID        KeyLogParameterNameEnum = "id"
+	KeyLogParameterNameEnumIds       KeyLogParameterNameEnum = "ids"
+	KeyLogParameterNameEnumLegacy    KeyLogParameterNameEnum = "legacy"
+	KeyLogParameterNameEnumLimit     KeyLogParameterNameEnum = "limit"
+	KeyLogParameterNameEnumLog       KeyLogParameterNameEnum = "log"
+	KeyLogParameterNameEnumName      KeyLogParameterNameEnum = "name"
+	KeyLogParameterNameEnumNanostamp KeyLogParameterNameEnum = "nanostamp"
+	KeyLogParameterNameEnumOffset    KeyLogParameterNameEnum = "offset"
+	KeyLogParameterNameEnumReport    KeyLogParameterNameEnum = "report"
+	KeyLogParameterNameEnumSort      KeyLogParameterNameEnum = "sort"
+	KeyLogParameterNameEnumSortby    KeyLogParameterNameEnum = "sortby"
+	KeyLogParameterNameEnumStat      KeyLogParameterNameEnum = "stat"
+	KeyLogParameterNameEnumStriptags KeyLogParameterNameEnum = "striptags"
+	KeyLogParameterNameEnumStripTags KeyLogParameterNameEnum = "stripTags"
+	KeyLogParameterNameEnumTarget    KeyLogParameterNameEnum = "target"
+	KeyLogParameterNameEnumTest      KeyLogParameterNameEnum = "test"
+	KeyLogParameterNameEnumTimestamp KeyLogParameterNameEnum = "timestamp"
+	KeyLogParameterNameEnumTo        KeyLogParameterNameEnum = "to"
+	KeyLogParameterNameEnumType      KeyLogParameterNameEnum = "type"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v KeyLogParameterNameEnum) IsKnown() bool {
+	switch v {
+	case KeyLogParameterNameEnumBonus, KeyLogParameterNameEnumCache, KeyLogParameterNameEnumCat, KeyLogParameterNameEnumCursor, KeyLogParameterNameEnumFilters, KeyLogParameterNameEnumFrom, KeyLogParameterNameEnumID, KeyLogParameterNameEnumIds, KeyLogParameterNameEnumLegacy, KeyLogParameterNameEnumLimit, KeyLogParameterNameEnumLog, KeyLogParameterNameEnumName, KeyLogParameterNameEnumNanostamp, KeyLogParameterNameEnumOffset, KeyLogParameterNameEnumReport, KeyLogParameterNameEnumSort, KeyLogParameterNameEnumSortby, KeyLogParameterNameEnumStat, KeyLogParameterNameEnumStriptags, KeyLogParameterNameEnumStripTags, KeyLogParameterNameEnumTarget, KeyLogParameterNameEnumTest, KeyLogParameterNameEnumTimestamp, KeyLogParameterNameEnumTo, KeyLogParameterNameEnumType:
+		return true
+	}
+	return false
+}
+
+// KeyLogParameterNameEnumValues returns every known KeyLogParameterNameEnum value in contract order.
+func KeyLogParameterNameEnumValues() []KeyLogParameterNameEnum {
+	return []KeyLogParameterNameEnum{KeyLogParameterNameEnumBonus, KeyLogParameterNameEnumCache, KeyLogParameterNameEnumCat, KeyLogParameterNameEnumCursor, KeyLogParameterNameEnumFilters, KeyLogParameterNameEnumFrom, KeyLogParameterNameEnumID, KeyLogParameterNameEnumIds, KeyLogParameterNameEnumLegacy, KeyLogParameterNameEnumLimit, KeyLogParameterNameEnumLog, KeyLogParameterNameEnumName, KeyLogParameterNameEnumNanostamp, KeyLogParameterNameEnumOffset, KeyLogParameterNameEnumReport, KeyLogParameterNameEnumSort, KeyLogParameterNameEnumSortby, KeyLogParameterNameEnumStat, KeyLogParameterNameEnumStriptags, KeyLogParameterNameEnumStripTags, KeyLogParameterNameEnumTarget, KeyLogParameterNameEnumTest, KeyLogParameterNameEnumTimestamp, KeyLogParameterNameEnumTo, KeyLogParameterNameEnumType}
 }
 
 // KeyLogResponse is generated from the pinned official Torn contract.
@@ -67091,6 +68669,202 @@ func (v ForumPostQuotedPostId) WhichName() string {
 	return ""
 }
 
+// ForumSearchPostEditedBy is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ForumSearchPostEditedBy struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ForumSearchPostEditedBy) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ForumSearchPostEditedBy", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ForumSearchPostEditedBy) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ForumSearchPostEditedBy) RawJSON() json.RawMessage {
+	return append(json.RawMessage(nil), v.raw...)
+}
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ForumSearchPostEditedBy) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ForumSearchPostEditedBy) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ForumSearchPostEditedBy) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (UserId); it fails when Matches(1) is false.
+func (v ForumSearchPostEditedBy) AsVariant1() (UserId, error) {
+	var out UserId
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ForumSearchPostEditedBy", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInt(raw, (*int64)(&out))
+	return out, err
+}
+
+// NewForumSearchPostEditedByVariant1 builds a ForumSearchPostEditedBy from variant 1 (UserId); it fails when the value would decode as another variant.
+func NewForumSearchPostEditedByVariant1(value UserId) (ForumSearchPostEditedBy, error) {
+	var out ForumSearchPostEditedBy
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ForumSearchPostEditedBy", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (null); it fails when Matches(2) is false.
+func (v ForumSearchPostEditedBy) AsVariant2() (json.RawMessage, error) {
+	var out json.RawMessage
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ForumSearchPostEditedBy", 2, v.raw)
+	}
+	raw := v.raw
+	err := func() error { out = append(json.RawMessage(nil), raw...); return nil }()
+	return out, err
+}
+
+// NewForumSearchPostEditedByVariant2 builds a ForumSearchPostEditedBy from variant 2 (null); it fails when the value would decode as another variant.
+func NewForumSearchPostEditedByVariant2(value json.RawMessage) (ForumSearchPostEditedBy, error) {
+	var out ForumSearchPostEditedBy
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ForumSearchPostEditedBy", 2, data)
+	}
+	return out, err
+}
+
+var forumSearchPostEditedByVariantNames = [...]string{"UserId", "null"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ForumSearchPostEditedBy) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return forumSearchPostEditedByVariantNames[i-1]
+	}
+	return ""
+}
+
+// ForumSearchPostQuotedPostId is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type ForumSearchPostQuotedPostId struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *ForumSearchPostQuotedPostId) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("ForumSearchPostQuotedPostId", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v ForumSearchPostQuotedPostId) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v ForumSearchPostQuotedPostId) RawJSON() json.RawMessage {
+	return append(json.RawMessage(nil), v.raw...)
+}
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v ForumSearchPostQuotedPostId) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v ForumSearchPostQuotedPostId) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v ForumSearchPostQuotedPostId) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (int64); it fails when Matches(1) is false.
+func (v ForumSearchPostQuotedPostId) AsVariant1() (int64, error) {
+	var out int64
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("ForumSearchPostQuotedPostId", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInt(raw, &out)
+	return out, err
+}
+
+// NewForumSearchPostQuotedPostIdVariant1 builds a ForumSearchPostQuotedPostId from variant 1 (int64); it fails when the value would decode as another variant.
+func NewForumSearchPostQuotedPostIdVariant1(value int64) (ForumSearchPostQuotedPostId, error) {
+	var out ForumSearchPostQuotedPostId
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("ForumSearchPostQuotedPostId", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (null); it fails when Matches(2) is false.
+func (v ForumSearchPostQuotedPostId) AsVariant2() (json.RawMessage, error) {
+	var out json.RawMessage
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("ForumSearchPostQuotedPostId", 2, v.raw)
+	}
+	raw := v.raw
+	err := func() error { out = append(json.RawMessage(nil), raw...); return nil }()
+	return out, err
+}
+
+// NewForumSearchPostQuotedPostIdVariant2 builds a ForumSearchPostQuotedPostId from variant 2 (null); it fails when the value would decode as another variant.
+func NewForumSearchPostQuotedPostIdVariant2(value json.RawMessage) (ForumSearchPostQuotedPostId, error) {
+	var out ForumSearchPostQuotedPostId
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("ForumSearchPostQuotedPostId", 2, data)
+	}
+	return out, err
+}
+
+var forumSearchPostQuotedPostIdVariantNames = [...]string{"int64", "null"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v ForumSearchPostQuotedPostId) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return forumSearchPostQuotedPostIdVariantNames[i-1]
+	}
+	return ""
+}
+
 // ForumSelectionNameVariant1 is generated from the pinned official Torn contract.
 type ForumSelectionNameVariant1 string
 
@@ -67103,6 +68877,7 @@ func (v *ForumSelectionNameVariant1) UnmarshalJSON(data []byte) error {
 const (
 	ForumSelectionNameVariant1Categories ForumSelectionNameVariant1 = "categories"
 	ForumSelectionNameVariant1Posts      ForumSelectionNameVariant1 = "posts"
+	ForumSelectionNameVariant1Search     ForumSelectionNameVariant1 = "search"
 	ForumSelectionNameVariant1Thread     ForumSelectionNameVariant1 = "thread"
 	ForumSelectionNameVariant1Threads    ForumSelectionNameVariant1 = "threads"
 	ForumSelectionNameVariant1Lookup     ForumSelectionNameVariant1 = "lookup"
@@ -67112,7 +68887,7 @@ const (
 // IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
 func (v ForumSelectionNameVariant1) IsKnown() bool {
 	switch v {
-	case ForumSelectionNameVariant1Categories, ForumSelectionNameVariant1Posts, ForumSelectionNameVariant1Thread, ForumSelectionNameVariant1Threads, ForumSelectionNameVariant1Lookup, ForumSelectionNameVariant1Timestamp:
+	case ForumSelectionNameVariant1Categories, ForumSelectionNameVariant1Posts, ForumSelectionNameVariant1Search, ForumSelectionNameVariant1Thread, ForumSelectionNameVariant1Threads, ForumSelectionNameVariant1Lookup, ForumSelectionNameVariant1Timestamp:
 		return true
 	}
 	return false
@@ -67120,7 +68895,7 @@ func (v ForumSelectionNameVariant1) IsKnown() bool {
 
 // ForumSelectionNameVariant1Values returns every known ForumSelectionNameVariant1 value in contract order.
 func ForumSelectionNameVariant1Values() []ForumSelectionNameVariant1 {
-	return []ForumSelectionNameVariant1{ForumSelectionNameVariant1Categories, ForumSelectionNameVariant1Posts, ForumSelectionNameVariant1Thread, ForumSelectionNameVariant1Threads, ForumSelectionNameVariant1Lookup, ForumSelectionNameVariant1Timestamp}
+	return []ForumSelectionNameVariant1{ForumSelectionNameVariant1Categories, ForumSelectionNameVariant1Posts, ForumSelectionNameVariant1Search, ForumSelectionNameVariant1Thread, ForumSelectionNameVariant1Threads, ForumSelectionNameVariant1Lookup, ForumSelectionNameVariant1Timestamp}
 }
 
 // ForumThreadBaseLastPostTime is generated from the pinned official Torn contract.
@@ -68665,12 +70440,16 @@ func (v KeyInfoResponseInfo) MarshalJSON() ([]byte, error) {
 
 // KeyLogResponseLogItem is generated from the pinned official Torn contract.
 type KeyLogResponseLogItem struct {
-	Comment    Optional[KeyLogResponseLogItemComment] `json:"comment"`
-	ID         KeyLogResponseLogItemID                `json:"id"`
-	Ip         string                                 `json:"ip"`
-	Selections string                                 `json:"selections"`
-	Timestamp  int64                                  `json:"timestamp"`
-	Type       string                                 `json:"type"`
+	Comment Optional[KeyLogResponseLogItemComment] `json:"comment"`
+	ID      KeyLogResponseLogItemID                `json:"id"`
+	Ip      string                                 `json:"ip"`
+	// IsCached may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	IsCached Optional[bool] `json:"is_cached"`
+	// Parameters may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	Parameters Optional[[]KeyLogResponseLogItemParametersItem] `json:"parameters"`
+	Selections string                                          `json:"selections"`
+	Timestamp  int64                                           `json:"timestamp"`
+	Type       string                                          `json:"type"`
 	// AdditionalProperties keeps undocumented members byte-for-byte.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
@@ -68705,6 +70484,18 @@ func (v *KeyLogResponseLogItem) UnmarshalJSON(data []byte) error {
 	} else {
 		return contract.Missing("ip")
 	}
+	if raw, ok := fields["is_cached"]; ok {
+		if err := contract.DecodeInto(raw, &out.IsCached); err != nil {
+			return contract.At(err, "is_cached")
+		}
+		delete(fields, "is_cached")
+	}
+	if raw, ok := fields["parameters"]; ok {
+		if err := contract.DecodeInto(raw, &out.Parameters); err != nil {
+			return contract.At(err, "parameters")
+		}
+		delete(fields, "parameters")
+	}
 	if raw, ok := fields["selections"]; ok {
 		if err := contract.DecodeString(raw, &out.Selections); err != nil {
 			return contract.At(err, "selections")
@@ -68736,7 +70527,7 @@ func (v *KeyLogResponseLogItem) UnmarshalJSON(data []byte) error {
 
 // MarshalJSON writes documented and additional members.
 func (v KeyLogResponseLogItem) MarshalJSON() ([]byte, error) {
-	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+6)
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+8)
 	for k, x := range v.AdditionalProperties {
 		fields[k] = x
 	}
@@ -68759,6 +70550,20 @@ func (v KeyLogResponseLogItem) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	fields["ip"] = data
+	if v.IsCached.Present {
+		data, err = json.Marshal(v.IsCached)
+		if err != nil {
+			return nil, err
+		}
+		fields["is_cached"] = data
+	}
+	if v.Parameters.Present {
+		data, err = json.Marshal(v.Parameters)
+		if err != nil {
+			return nil, err
+		}
+		fields["parameters"] = data
+	}
 	data, err = json.Marshal(v.Selections)
 	if err != nil {
 		return nil, err
@@ -93865,6 +95670,64 @@ func (v KeyLogResponseLogItemID) WhichName() string {
 	return ""
 }
 
+// KeyLogResponseLogItemParametersItem is generated from the pinned official Torn contract.
+type KeyLogResponseLogItemParametersItem struct {
+	Name  KeyLogParameterNameEnum `json:"name"`
+	Value string                  `json:"value"`
+	// AdditionalProperties keeps undocumented members byte-for-byte.
+	AdditionalProperties map[string]json.RawMessage `json:"-"`
+}
+
+// UnmarshalJSON decodes tolerantly: undocumented members are kept and enum values are open.
+func (v *KeyLogResponseLogItemParametersItem) UnmarshalJSON(data []byte) error {
+	fields, err := contract.SplitObject(data)
+	if err != nil {
+		return err
+	}
+	type plain KeyLogResponseLogItemParametersItem
+	var out plain
+	if raw, ok := fields["name"]; ok {
+		if err := contract.DecodeString(raw, (*string)(&out.Name)); err != nil {
+			return contract.At(err, "name")
+		}
+		delete(fields, "name")
+	} else {
+		return contract.Missing("name")
+	}
+	if raw, ok := fields["value"]; ok {
+		if err := contract.DecodeString(raw, &out.Value); err != nil {
+			return contract.At(err, "value")
+		}
+		delete(fields, "value")
+	} else {
+		return contract.Missing("value")
+	}
+	out.AdditionalProperties = fields
+	*v = KeyLogResponseLogItemParametersItem(out)
+	return nil
+}
+
+// MarshalJSON writes documented and additional members.
+func (v KeyLogResponseLogItemParametersItem) MarshalJSON() ([]byte, error) {
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+2)
+	for k, x := range v.AdditionalProperties {
+		fields[k] = x
+	}
+	var data []byte
+	var err error
+	data, err = json.Marshal(v.Name)
+	if err != nil {
+		return nil, err
+	}
+	fields["name"] = data
+	data, err = json.Marshal(v.Value)
+	if err != nil {
+		return nil, err
+	}
+	fields["value"] = data
+	return json.Marshal(fields)
+}
+
 // PersonalStatsAttackingExtendedAttackingAmmunition is generated from the pinned official Torn contract.
 type PersonalStatsAttackingExtendedAttackingAmmunition struct {
 	HollowPoint int64 `json:"hollow_point"`
@@ -99783,16 +101646,19 @@ type TornCityStatsResponseStatsCommunication struct {
 	ForumPosts          int64           `json:"forum_posts"`
 	ForumThreads        int64           `json:"forum_threads"`
 	Friends             Optional[int64] `json:"friends"`
-	MailsCoworkers      int64           `json:"mails_coworkers"`
-	MailsFaction        int64           `json:"mails_faction"`
-	MailsFriends        int64           `json:"mails_friends"`
-	MailsSpouses        int64           `json:"mails_spouses"`
-	MailsTotal          int64           `json:"mails_total"`
-	Messages            int64           `json:"messages"`
-	PersonalsPlaced     int64           `json:"personals_placed"`
-	Spouses             Optional[int64] `json:"spouses"`
-	TotalEvents         int64           `json:"total_events"`
-	TotalMessages       int64           `json:"total_messages"`
+	// MailsCoworkers may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	MailsCoworkers Optional[int64] `json:"mails_coworkers"`
+	MailsFaction   int64           `json:"mails_faction"`
+	// MailsFriends may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	MailsFriends Optional[int64] `json:"mails_friends"`
+	// MailsSpouses may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	MailsSpouses    Optional[int64] `json:"mails_spouses"`
+	MailsTotal      int64           `json:"mails_total"`
+	Messages        int64           `json:"messages"`
+	PersonalsPlaced int64           `json:"personals_placed"`
+	Spouses         Optional[int64] `json:"spouses"`
+	TotalEvents     int64           `json:"total_events"`
+	TotalMessages   int64           `json:"total_messages"`
 	// AdditionalProperties keeps undocumented members byte-for-byte.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
@@ -99898,12 +101764,10 @@ func (v *TornCityStatsResponseStatsCommunication) UnmarshalJSON(data []byte) err
 		delete(fields, "friends")
 	}
 	if raw, ok := fields["mails_coworkers"]; ok {
-		if err := contract.DecodeInt(raw, &out.MailsCoworkers); err != nil {
+		if err := contract.DecodeInto(raw, &out.MailsCoworkers); err != nil {
 			return contract.At(err, "mails_coworkers")
 		}
 		delete(fields, "mails_coworkers")
-	} else {
-		return contract.Missing("mails_coworkers")
 	}
 	if raw, ok := fields["mails_faction"]; ok {
 		if err := contract.DecodeInt(raw, &out.MailsFaction); err != nil {
@@ -99914,20 +101778,16 @@ func (v *TornCityStatsResponseStatsCommunication) UnmarshalJSON(data []byte) err
 		return contract.Missing("mails_faction")
 	}
 	if raw, ok := fields["mails_friends"]; ok {
-		if err := contract.DecodeInt(raw, &out.MailsFriends); err != nil {
+		if err := contract.DecodeInto(raw, &out.MailsFriends); err != nil {
 			return contract.At(err, "mails_friends")
 		}
 		delete(fields, "mails_friends")
-	} else {
-		return contract.Missing("mails_friends")
 	}
 	if raw, ok := fields["mails_spouses"]; ok {
-		if err := contract.DecodeInt(raw, &out.MailsSpouses); err != nil {
+		if err := contract.DecodeInto(raw, &out.MailsSpouses); err != nil {
 			return contract.At(err, "mails_spouses")
 		}
 		delete(fields, "mails_spouses")
-	} else {
-		return contract.Missing("mails_spouses")
 	}
 	if raw, ok := fields["mails_total"]; ok {
 		if err := contract.DecodeInt(raw, &out.MailsTotal); err != nil {
@@ -100052,26 +101912,32 @@ func (v TornCityStatsResponseStatsCommunication) MarshalJSON() ([]byte, error) {
 		}
 		fields["friends"] = data
 	}
-	data, err = json.Marshal(v.MailsCoworkers)
-	if err != nil {
-		return nil, err
+	if v.MailsCoworkers.Present {
+		data, err = json.Marshal(v.MailsCoworkers)
+		if err != nil {
+			return nil, err
+		}
+		fields["mails_coworkers"] = data
 	}
-	fields["mails_coworkers"] = data
 	data, err = json.Marshal(v.MailsFaction)
 	if err != nil {
 		return nil, err
 	}
 	fields["mails_faction"] = data
-	data, err = json.Marshal(v.MailsFriends)
-	if err != nil {
-		return nil, err
+	if v.MailsFriends.Present {
+		data, err = json.Marshal(v.MailsFriends)
+		if err != nil {
+			return nil, err
+		}
+		fields["mails_friends"] = data
 	}
-	fields["mails_friends"] = data
-	data, err = json.Marshal(v.MailsSpouses)
-	if err != nil {
-		return nil, err
+	if v.MailsSpouses.Present {
+		data, err = json.Marshal(v.MailsSpouses)
+		if err != nil {
+			return nil, err
+		}
+		fields["mails_spouses"] = data
 	}
-	fields["mails_spouses"] = data
 	data, err = json.Marshal(v.MailsTotal)
 	if err != nil {
 		return nil, err
@@ -121101,6 +122967,36 @@ func (v GetFactionGenericParamCat) WhichName() string {
 	return ""
 }
 
+// GetFactionGenericParamSortby is generated from the pinned official Torn contract.
+type GetFactionGenericParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetFactionGenericParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetFactionGenericParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetFactionGenericParamSortbyCreatedAt  GetFactionGenericParamSortby = "created_at"
+	GetFactionGenericParamSortbyExecutedAt GetFactionGenericParamSortby = "executed_at"
+	GetFactionGenericParamSortbyReadyAt    GetFactionGenericParamSortby = "ready_at"
+	GetFactionGenericParamSortbyExpiredAt  GetFactionGenericParamSortby = "expired_at"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetFactionGenericParamSortby) IsKnown() bool {
+	switch v {
+	case GetFactionGenericParamSortbyCreatedAt, GetFactionGenericParamSortbyExecutedAt, GetFactionGenericParamSortbyReadyAt, GetFactionGenericParamSortbyExpiredAt:
+		return true
+	}
+	return false
+}
+
+// GetFactionGenericParamSortbyValues returns every known GetFactionGenericParamSortby value in contract order.
+func GetFactionGenericParamSortbyValues() []GetFactionGenericParamSortby {
+	return []GetFactionGenericParamSortby{GetFactionGenericParamSortbyCreatedAt, GetFactionGenericParamSortbyExecutedAt, GetFactionGenericParamSortbyReadyAt, GetFactionGenericParamSortbyExpiredAt}
+}
+
 // GetFactionGenericParamFilters is generated from the pinned official Torn contract.
 type GetFactionGenericParamFilters string
 
@@ -122017,6 +123913,34 @@ func (v GetMyFactionApplicationsParamTimestamp) WhichName() string {
 	return ""
 }
 
+// GetMyFactionAttacksParamSortby is generated from the pinned official Torn contract.
+type GetMyFactionAttacksParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyFactionAttacksParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyFactionAttacksParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyFactionAttacksParamSortbyTimestamp GetMyFactionAttacksParamSortby = "timestamp"
+	GetMyFactionAttacksParamSortbyID        GetMyFactionAttacksParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyFactionAttacksParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyFactionAttacksParamSortbyTimestamp, GetMyFactionAttacksParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyFactionAttacksParamSortbyValues returns every known GetMyFactionAttacksParamSortby value in contract order.
+func GetMyFactionAttacksParamSortbyValues() []GetMyFactionAttacksParamSortby {
+	return []GetMyFactionAttacksParamSortby{GetMyFactionAttacksParamSortbyTimestamp, GetMyFactionAttacksParamSortbyID}
+}
+
 // GetMyFactionAttacksParamSort is generated from the pinned official Torn contract.
 type GetMyFactionAttacksParamSort string
 
@@ -122141,6 +124065,34 @@ func (v GetMyFactionAttacksParamTimestamp) WhichName() string {
 		return getMyFactionAttacksParamTimestampVariantNames[i-1]
 	}
 	return ""
+}
+
+// GetMyFactionAttacksSimplifiedParamSortby is generated from the pinned official Torn contract.
+type GetMyFactionAttacksSimplifiedParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyFactionAttacksSimplifiedParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyFactionAttacksSimplifiedParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyFactionAttacksSimplifiedParamSortbyTimestamp GetMyFactionAttacksSimplifiedParamSortby = "timestamp"
+	GetMyFactionAttacksSimplifiedParamSortbyID        GetMyFactionAttacksSimplifiedParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyFactionAttacksSimplifiedParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyFactionAttacksSimplifiedParamSortbyTimestamp, GetMyFactionAttacksSimplifiedParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyFactionAttacksSimplifiedParamSortbyValues returns every known GetMyFactionAttacksSimplifiedParamSortby value in contract order.
+func GetMyFactionAttacksSimplifiedParamSortbyValues() []GetMyFactionAttacksSimplifiedParamSortby {
+	return []GetMyFactionAttacksSimplifiedParamSortby{GetMyFactionAttacksSimplifiedParamSortbyTimestamp, GetMyFactionAttacksSimplifiedParamSortbyID}
 }
 
 // GetMyFactionAttacksSimplifiedParamSort is generated from the pinned official Torn contract.
@@ -123071,6 +125023,36 @@ func (v GetMyFactionOrganizedCrimesParamCat) IsKnown() bool {
 // GetMyFactionOrganizedCrimesParamCatValues returns every known GetMyFactionOrganizedCrimesParamCat value in contract order.
 func GetMyFactionOrganizedCrimesParamCatValues() []GetMyFactionOrganizedCrimesParamCat {
 	return []GetMyFactionOrganizedCrimesParamCat{GetMyFactionOrganizedCrimesParamCatAll, GetMyFactionOrganizedCrimesParamCatRecruiting, GetMyFactionOrganizedCrimesParamCatPlanning, GetMyFactionOrganizedCrimesParamCatFailure, GetMyFactionOrganizedCrimesParamCatSuccessful, GetMyFactionOrganizedCrimesParamCatExpired, GetMyFactionOrganizedCrimesParamCatAvailable, GetMyFactionOrganizedCrimesParamCatCompleted}
+}
+
+// GetMyFactionOrganizedCrimesParamSortby is generated from the pinned official Torn contract.
+type GetMyFactionOrganizedCrimesParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyFactionOrganizedCrimesParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyFactionOrganizedCrimesParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyFactionOrganizedCrimesParamSortbyCreatedAt  GetMyFactionOrganizedCrimesParamSortby = "created_at"
+	GetMyFactionOrganizedCrimesParamSortbyExecutedAt GetMyFactionOrganizedCrimesParamSortby = "executed_at"
+	GetMyFactionOrganizedCrimesParamSortbyReadyAt    GetMyFactionOrganizedCrimesParamSortby = "ready_at"
+	GetMyFactionOrganizedCrimesParamSortbyExpiredAt  GetMyFactionOrganizedCrimesParamSortby = "expired_at"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyFactionOrganizedCrimesParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyFactionOrganizedCrimesParamSortbyCreatedAt, GetMyFactionOrganizedCrimesParamSortbyExecutedAt, GetMyFactionOrganizedCrimesParamSortbyReadyAt, GetMyFactionOrganizedCrimesParamSortbyExpiredAt:
+		return true
+	}
+	return false
+}
+
+// GetMyFactionOrganizedCrimesParamSortbyValues returns every known GetMyFactionOrganizedCrimesParamSortby value in contract order.
+func GetMyFactionOrganizedCrimesParamSortbyValues() []GetMyFactionOrganizedCrimesParamSortby {
+	return []GetMyFactionOrganizedCrimesParamSortby{GetMyFactionOrganizedCrimesParamSortbyCreatedAt, GetMyFactionOrganizedCrimesParamSortbyExecutedAt, GetMyFactionOrganizedCrimesParamSortbyReadyAt, GetMyFactionOrganizedCrimesParamSortbyExpiredAt}
 }
 
 // GetMyFactionOrganizedCrimesParamFilters is generated from the pinned official Torn contract.
@@ -124601,6 +126583,34 @@ func (v GetMyFactionReportsParamTimestamp) WhichName() string {
 	return ""
 }
 
+// GetMyFactionRevivesParamSortby is generated from the pinned official Torn contract.
+type GetMyFactionRevivesParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyFactionRevivesParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyFactionRevivesParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyFactionRevivesParamSortbyTimestamp GetMyFactionRevivesParamSortby = "timestamp"
+	GetMyFactionRevivesParamSortbyID        GetMyFactionRevivesParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyFactionRevivesParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyFactionRevivesParamSortbyTimestamp, GetMyFactionRevivesParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyFactionRevivesParamSortbyValues returns every known GetMyFactionRevivesParamSortby value in contract order.
+func GetMyFactionRevivesParamSortbyValues() []GetMyFactionRevivesParamSortby {
+	return []GetMyFactionRevivesParamSortby{GetMyFactionRevivesParamSortbyTimestamp, GetMyFactionRevivesParamSortbyID}
+}
+
 // GetMyFactionRevivesParamSort is generated from the pinned official Torn contract.
 type GetMyFactionRevivesParamSort string
 
@@ -124753,6 +126763,34 @@ func (v GetMyFactionRevivesParamTimestamp) WhichName() string {
 		return getMyFactionRevivesParamTimestampVariantNames[i-1]
 	}
 	return ""
+}
+
+// GetMyFactionRevivesSimplifiedParamSortby is generated from the pinned official Torn contract.
+type GetMyFactionRevivesSimplifiedParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyFactionRevivesSimplifiedParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyFactionRevivesSimplifiedParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyFactionRevivesSimplifiedParamSortbyTimestamp GetMyFactionRevivesSimplifiedParamSortby = "timestamp"
+	GetMyFactionRevivesSimplifiedParamSortbyID        GetMyFactionRevivesSimplifiedParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyFactionRevivesSimplifiedParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyFactionRevivesSimplifiedParamSortbyTimestamp, GetMyFactionRevivesSimplifiedParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyFactionRevivesSimplifiedParamSortbyValues returns every known GetMyFactionRevivesSimplifiedParamSortby value in contract order.
+func GetMyFactionRevivesSimplifiedParamSortbyValues() []GetMyFactionRevivesSimplifiedParamSortby {
+	return []GetMyFactionRevivesSimplifiedParamSortby{GetMyFactionRevivesSimplifiedParamSortbyTimestamp, GetMyFactionRevivesSimplifiedParamSortbyID}
 }
 
 // GetMyFactionRevivesSimplifiedParamSort is generated from the pinned official Torn contract.
@@ -128541,9 +130579,10 @@ func (v GetForumGenericParamTimestamp) WhichName() string {
 
 // GetForumGenericResponseBody is generated from the pinned official Torn contract.
 type GetForumGenericResponseBody struct {
-	Metadata   Optional[RequestMetadataWithLinks]                    `json:"_metadata"`
+	Metadata   Optional[GetForumGenericResponseBodyMetadata]         `json:"_metadata"`
 	Categories Optional[[]GetForumGenericResponseBodyCategoriesItem] `json:"categories"`
 	Posts      Optional[[]ForumPost]                                 `json:"posts"`
+	Search     Optional[[]ForumSearchPost]                           `json:"search"`
 	Selections Optional[[]ForumSelectionName]                        `json:"selections"`
 	Thread     Optional[ForumThreadExtended]                         `json:"thread"`
 	Threads    Optional[[]ForumThreadBase]                           `json:"threads"`
@@ -128578,6 +130617,12 @@ func (v *GetForumGenericResponseBody) UnmarshalJSON(data []byte) error {
 		}
 		delete(fields, "posts")
 	}
+	if raw, ok := fields["search"]; ok {
+		if err := contract.DecodeInto(raw, &out.Search); err != nil {
+			return contract.At(err, "search")
+		}
+		delete(fields, "search")
+	}
 	if raw, ok := fields["selections"]; ok {
 		if err := contract.DecodeInto(raw, &out.Selections); err != nil {
 			return contract.At(err, "selections")
@@ -128609,7 +130654,7 @@ func (v *GetForumGenericResponseBody) UnmarshalJSON(data []byte) error {
 
 // MarshalJSON writes documented and additional members.
 func (v GetForumGenericResponseBody) MarshalJSON() ([]byte, error) {
-	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+7)
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+8)
 	for k, x := range v.AdditionalProperties {
 		fields[k] = x
 	}
@@ -128635,6 +130680,13 @@ func (v GetForumGenericResponseBody) MarshalJSON() ([]byte, error) {
 			return nil, err
 		}
 		fields["posts"] = data
+	}
+	if v.Search.Present {
+		data, err = json.Marshal(v.Search)
+		if err != nil {
+			return nil, err
+		}
+		fields["search"] = data
 	}
 	if v.Selections.Present {
 		data, err = json.Marshal(v.Selections)
@@ -128859,6 +130911,163 @@ var getForumLookupParamTimestampVariantNames = [...]string{"int64", "string"}
 func (v GetForumLookupParamTimestamp) WhichName() string {
 	if i := v.Which(); i > 0 {
 		return getForumLookupParamTimestampVariantNames[i-1]
+	}
+	return ""
+}
+
+// SearchForumPostsParamFilters is generated from the pinned official Torn contract.
+type SearchForumPostsParamFilters string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *SearchForumPostsParamFilters) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known SearchForumPostsParamFilters values. Other values decode too; see IsKnown.
+const (
+	SearchForumPostsParamFiltersAll           SearchForumPostsParamFilters = "all"
+	SearchForumPostsParamFiltersTitles        SearchForumPostsParamFilters = "titles"
+	SearchForumPostsParamFiltersOriginalPosts SearchForumPostsParamFilters = "original_posts"
+	SearchForumPostsParamFiltersReplies       SearchForumPostsParamFilters = "replies"
+	SearchForumPostsParamFiltersPolls         SearchForumPostsParamFilters = "polls"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v SearchForumPostsParamFilters) IsKnown() bool {
+	switch v {
+	case SearchForumPostsParamFiltersAll, SearchForumPostsParamFiltersTitles, SearchForumPostsParamFiltersOriginalPosts, SearchForumPostsParamFiltersReplies, SearchForumPostsParamFiltersPolls:
+		return true
+	}
+	return false
+}
+
+// SearchForumPostsParamFiltersValues returns every known SearchForumPostsParamFilters value in contract order.
+func SearchForumPostsParamFiltersValues() []SearchForumPostsParamFilters {
+	return []SearchForumPostsParamFilters{SearchForumPostsParamFiltersAll, SearchForumPostsParamFiltersTitles, SearchForumPostsParamFiltersOriginalPosts, SearchForumPostsParamFiltersReplies, SearchForumPostsParamFiltersPolls}
+}
+
+// SearchForumPostsParamStriptags is generated from the pinned official Torn contract.
+type SearchForumPostsParamStriptags string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *SearchForumPostsParamStriptags) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known SearchForumPostsParamStriptags values. Other values decode too; see IsKnown.
+const (
+	SearchForumPostsParamStriptagsTrue  SearchForumPostsParamStriptags = "true"
+	SearchForumPostsParamStriptagsFalse SearchForumPostsParamStriptags = "false"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v SearchForumPostsParamStriptags) IsKnown() bool {
+	switch v {
+	case SearchForumPostsParamStriptagsTrue, SearchForumPostsParamStriptagsFalse:
+		return true
+	}
+	return false
+}
+
+// SearchForumPostsParamStriptagsValues returns every known SearchForumPostsParamStriptags value in contract order.
+func SearchForumPostsParamStriptagsValues() []SearchForumPostsParamStriptags {
+	return []SearchForumPostsParamStriptags{SearchForumPostsParamStriptagsTrue, SearchForumPostsParamStriptagsFalse}
+}
+
+// SearchForumPostsParamTimestamp is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type SearchForumPostsParamTimestamp struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *SearchForumPostsParamTimestamp) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("SearchForumPostsParamTimestamp", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v SearchForumPostsParamTimestamp) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v SearchForumPostsParamTimestamp) RawJSON() json.RawMessage {
+	return append(json.RawMessage(nil), v.raw...)
+}
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v SearchForumPostsParamTimestamp) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v SearchForumPostsParamTimestamp) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v SearchForumPostsParamTimestamp) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (int64); it fails when Matches(1) is false.
+func (v SearchForumPostsParamTimestamp) AsVariant1() (int64, error) {
+	var out int64
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("SearchForumPostsParamTimestamp", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInt(raw, &out)
+	return out, err
+}
+
+// NewSearchForumPostsParamTimestampVariant1 builds a SearchForumPostsParamTimestamp from variant 1 (int64); it fails when the value would decode as another variant.
+func NewSearchForumPostsParamTimestampVariant1(value int64) (SearchForumPostsParamTimestamp, error) {
+	var out SearchForumPostsParamTimestamp
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("SearchForumPostsParamTimestamp", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (string); it fails when Matches(2) is false.
+func (v SearchForumPostsParamTimestamp) AsVariant2() (string, error) {
+	var out string
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("SearchForumPostsParamTimestamp", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeString(raw, &out)
+	return out, err
+}
+
+// NewSearchForumPostsParamTimestampVariant2 builds a SearchForumPostsParamTimestamp from variant 2 (string); it fails when the value would decode as another variant.
+func NewSearchForumPostsParamTimestampVariant2(value string) (SearchForumPostsParamTimestamp, error) {
+	var out SearchForumPostsParamTimestamp
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("SearchForumPostsParamTimestamp", 2, data)
+	}
+	return out, err
+}
+
+var searchForumPostsParamTimestampVariantNames = [...]string{"int64", "string"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v SearchForumPostsParamTimestamp) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return searchForumPostsParamTimestampVariantNames[i-1]
 	}
 	return ""
 }
@@ -141189,6 +143398,34 @@ func (v GetMyAmmoParamTimestamp) WhichName() string {
 	return ""
 }
 
+// GetMyAttacksParamSortby is generated from the pinned official Torn contract.
+type GetMyAttacksParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyAttacksParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyAttacksParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyAttacksParamSortbyTimestamp GetMyAttacksParamSortby = "timestamp"
+	GetMyAttacksParamSortbyID        GetMyAttacksParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyAttacksParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyAttacksParamSortbyTimestamp, GetMyAttacksParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyAttacksParamSortbyValues returns every known GetMyAttacksParamSortby value in contract order.
+func GetMyAttacksParamSortbyValues() []GetMyAttacksParamSortby {
+	return []GetMyAttacksParamSortby{GetMyAttacksParamSortbyTimestamp, GetMyAttacksParamSortbyID}
+}
+
 // GetMyAttacksParamSort is generated from the pinned official Torn contract.
 type GetMyAttacksParamSort string
 
@@ -141313,6 +143550,34 @@ func (v GetMyAttacksParamTimestamp) WhichName() string {
 		return getMyAttacksParamTimestampVariantNames[i-1]
 	}
 	return ""
+}
+
+// GetMyAttacksSimplifiedParamSortby is generated from the pinned official Torn contract.
+type GetMyAttacksSimplifiedParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyAttacksSimplifiedParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyAttacksSimplifiedParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyAttacksSimplifiedParamSortbyTimestamp GetMyAttacksSimplifiedParamSortby = "timestamp"
+	GetMyAttacksSimplifiedParamSortbyID        GetMyAttacksSimplifiedParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyAttacksSimplifiedParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyAttacksSimplifiedParamSortbyTimestamp, GetMyAttacksSimplifiedParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyAttacksSimplifiedParamSortbyValues returns every known GetMyAttacksSimplifiedParamSortby value in contract order.
+func GetMyAttacksSimplifiedParamSortbyValues() []GetMyAttacksSimplifiedParamSortby {
+	return []GetMyAttacksSimplifiedParamSortby{GetMyAttacksSimplifiedParamSortbyTimestamp, GetMyAttacksSimplifiedParamSortbyID}
 }
 
 // GetMyAttacksSimplifiedParamSort is generated from the pinned official Torn contract.
@@ -147573,6 +149838,34 @@ func (v GetMyReportsParamTimestamp) WhichName() string {
 	return ""
 }
 
+// GetMyRevivesParamSortby is generated from the pinned official Torn contract.
+type GetMyRevivesParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyRevivesParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyRevivesParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyRevivesParamSortbyTimestamp GetMyRevivesParamSortby = "timestamp"
+	GetMyRevivesParamSortbyID        GetMyRevivesParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyRevivesParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyRevivesParamSortbyTimestamp, GetMyRevivesParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyRevivesParamSortbyValues returns every known GetMyRevivesParamSortby value in contract order.
+func GetMyRevivesParamSortbyValues() []GetMyRevivesParamSortby {
+	return []GetMyRevivesParamSortby{GetMyRevivesParamSortbyTimestamp, GetMyRevivesParamSortbyID}
+}
+
 // GetMyRevivesParamSort is generated from the pinned official Torn contract.
 type GetMyRevivesParamSort string
 
@@ -147725,6 +150018,34 @@ func (v GetMyRevivesParamTimestamp) WhichName() string {
 		return getMyRevivesParamTimestampVariantNames[i-1]
 	}
 	return ""
+}
+
+// GetMyRevivesSimplifiedParamSortby is generated from the pinned official Torn contract.
+type GetMyRevivesSimplifiedParamSortby string
+
+// UnmarshalJSON decodes the string without enum or constraint checks (tolerant mode).
+func (v *GetMyRevivesSimplifiedParamSortby) UnmarshalJSON(data []byte) error {
+	return contract.DecodeString(data, (*string)(v))
+}
+
+// Known GetMyRevivesSimplifiedParamSortby values. Other values decode too; see IsKnown.
+const (
+	GetMyRevivesSimplifiedParamSortbyTimestamp GetMyRevivesSimplifiedParamSortby = "timestamp"
+	GetMyRevivesSimplifiedParamSortbyID        GetMyRevivesSimplifiedParamSortby = "id"
+)
+
+// IsKnown reports whether v is a value of the pinned contract. Unknown values decode successfully and round-trip unchanged.
+func (v GetMyRevivesSimplifiedParamSortby) IsKnown() bool {
+	switch v {
+	case GetMyRevivesSimplifiedParamSortbyTimestamp, GetMyRevivesSimplifiedParamSortbyID:
+		return true
+	}
+	return false
+}
+
+// GetMyRevivesSimplifiedParamSortbyValues returns every known GetMyRevivesSimplifiedParamSortby value in contract order.
+func GetMyRevivesSimplifiedParamSortbyValues() []GetMyRevivesSimplifiedParamSortby {
+	return []GetMyRevivesSimplifiedParamSortby{GetMyRevivesSimplifiedParamSortbyTimestamp, GetMyRevivesSimplifiedParamSortbyID}
 }
 
 // GetMyRevivesSimplifiedParamSort is generated from the pinned official Torn contract.
@@ -152005,6 +154326,104 @@ func GetFactionSearchParamFiltersItemVariant1Values() []GetFactionSearchParamFil
 	return []GetFactionSearchParamFiltersItemVariant1{GetFactionSearchParamFiltersItemVariant1Destroyed, GetFactionSearchParamFiltersItemVariant1NotDestroyed, GetFactionSearchParamFiltersItemVariant1Recruiting, GetFactionSearchParamFiltersItemVariant1NotRecruiting}
 }
 
+// GetForumGenericResponseBodyMetadata is generated from the pinned official Torn contract.
+// Which reports the matching variant and AsVariantN decodes it.
+type GetForumGenericResponseBodyMetadata struct {
+	raw   json.RawMessage
+	match contract.Mask
+}
+
+// UnmarshalJSON keeps the exact JSON and records every variant that accepts it.
+func (v *GetForumGenericResponseBodyMetadata) UnmarshalJSON(data []byte) error {
+	match, err := registry.Match("GetForumGenericResponseBodyMetadata", data)
+	if err != nil {
+		return err
+	}
+	v.raw = append(v.raw[:0], data...)
+	v.match = match
+	return nil
+}
+
+// MarshalJSON returns the exact JSON that was decoded or constructed.
+func (v GetForumGenericResponseBodyMetadata) MarshalJSON() ([]byte, error) {
+	if len(v.raw) == 0 {
+		return []byte("null"), nil
+	}
+	return v.raw, nil
+}
+
+// RawJSON returns a copy of the exact JSON value.
+func (v GetForumGenericResponseBodyMetadata) RawJSON() json.RawMessage {
+	return append(json.RawMessage(nil), v.raw...)
+}
+
+// Which returns the 1-based number of the first matching variant (the AsVariantN to call), or 0 for an empty value.
+func (v GetForumGenericResponseBodyMetadata) Which() int { return v.match.First() + 1 }
+
+// IsKnown reports whether the value matched a variant of the pinned spec (open unions); an unknown shape is kept as raw JSON (Which returns 0).
+func (v GetForumGenericResponseBodyMetadata) IsKnown() bool { return v.match.First() >= 0 }
+
+// Matches reports whether variant i (1-based) accepts the value; overlapping variants can all match.
+func (v GetForumGenericResponseBodyMetadata) Matches(i int) bool { return v.match.Has(i - 1) }
+
+// AsVariant1 decodes variant 1 (RequestMetadataWithLinks); it fails when Matches(1) is false.
+func (v GetForumGenericResponseBodyMetadata) AsVariant1() (RequestMetadataWithLinks, error) {
+	var out RequestMetadataWithLinks
+	if !v.match.Has(0) {
+		return out, contract.NotVariant("GetForumGenericResponseBodyMetadata", 1, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewGetForumGenericResponseBodyMetadataVariant1 builds a GetForumGenericResponseBodyMetadata from variant 1 (RequestMetadataWithLinks); it fails when the value would decode as another variant.
+func NewGetForumGenericResponseBodyMetadataVariant1(value RequestMetadataWithLinks) (GetForumGenericResponseBodyMetadata, error) {
+	var out GetForumGenericResponseBodyMetadata
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(0) {
+		err = contract.NotVariant("GetForumGenericResponseBodyMetadata", 1, data)
+	}
+	return out, err
+}
+
+// AsVariant2 decodes variant 2 (RequestMetadataWithLinksAndTotal); it fails when Matches(2) is false.
+func (v GetForumGenericResponseBodyMetadata) AsVariant2() (RequestMetadataWithLinksAndTotal, error) {
+	var out RequestMetadataWithLinksAndTotal
+	if !v.match.Has(1) {
+		return out, contract.NotVariant("GetForumGenericResponseBodyMetadata", 2, v.raw)
+	}
+	raw := v.raw
+	err := contract.DecodeInto(raw, &out)
+	return out, err
+}
+
+// NewGetForumGenericResponseBodyMetadataVariant2 builds a GetForumGenericResponseBodyMetadata from variant 2 (RequestMetadataWithLinksAndTotal); it fails when the value would decode as another variant.
+func NewGetForumGenericResponseBodyMetadataVariant2(value RequestMetadataWithLinksAndTotal) (GetForumGenericResponseBodyMetadata, error) {
+	var out GetForumGenericResponseBodyMetadata
+	data, err := json.Marshal(value)
+	if err == nil {
+		err = out.UnmarshalJSON(data)
+	}
+	if err == nil && !out.match.Has(1) {
+		err = contract.NotVariant("GetForumGenericResponseBodyMetadata", 2, data)
+	}
+	return out, err
+}
+
+var getForumGenericResponseBodyMetadataVariantNames = [...]string{"RequestMetadataWithLinks", "RequestMetadataWithLinksAndTotal"}
+
+// WhichName returns the schema or Go type name of the variant reported by Which ("null" for JSON null), or "" for an empty value.
+func (v GetForumGenericResponseBodyMetadata) WhichName() string {
+	if i := v.Which(); i > 0 {
+		return getForumGenericResponseBodyMetadataVariantNames[i-1]
+	}
+	return ""
+}
+
 // GetForumGenericResponseBodyCategoriesItem is generated from the pinned official Torn contract.
 type GetForumGenericResponseBodyCategoriesItem struct {
 	Acronym string  `json:"acronym"`
@@ -152165,12 +154584,16 @@ func (v GetKeyGenericResponseBodyInfo) MarshalJSON() ([]byte, error) {
 
 // GetKeyGenericResponseBodyLogItem is generated from the pinned official Torn contract.
 type GetKeyGenericResponseBodyLogItem struct {
-	Comment    Optional[GetKeyGenericResponseBodyLogItemComment] `json:"comment"`
-	ID         GetKeyGenericResponseBodyLogItemID                `json:"id"`
-	Ip         string                                            `json:"ip"`
-	Selections string                                            `json:"selections"`
-	Timestamp  int64                                             `json:"timestamp"`
-	Type       string                                            `json:"type"`
+	Comment Optional[GetKeyGenericResponseBodyLogItemComment] `json:"comment"`
+	ID      GetKeyGenericResponseBodyLogItemID                `json:"id"`
+	Ip      string                                            `json:"ip"`
+	// IsCached may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	IsCached Optional[bool] `json:"is_cached"`
+	// Parameters may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	Parameters Optional[[]GetKeyGenericResponseBodyLogItemParametersItem] `json:"parameters"`
+	Selections string                                                     `json:"selections"`
+	Timestamp  int64                                                      `json:"timestamp"`
+	Type       string                                                     `json:"type"`
 	// AdditionalProperties keeps undocumented members byte-for-byte.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
@@ -152205,6 +154628,18 @@ func (v *GetKeyGenericResponseBodyLogItem) UnmarshalJSON(data []byte) error {
 	} else {
 		return contract.Missing("ip")
 	}
+	if raw, ok := fields["is_cached"]; ok {
+		if err := contract.DecodeInto(raw, &out.IsCached); err != nil {
+			return contract.At(err, "is_cached")
+		}
+		delete(fields, "is_cached")
+	}
+	if raw, ok := fields["parameters"]; ok {
+		if err := contract.DecodeInto(raw, &out.Parameters); err != nil {
+			return contract.At(err, "parameters")
+		}
+		delete(fields, "parameters")
+	}
 	if raw, ok := fields["selections"]; ok {
 		if err := contract.DecodeString(raw, &out.Selections); err != nil {
 			return contract.At(err, "selections")
@@ -152236,7 +154671,7 @@ func (v *GetKeyGenericResponseBodyLogItem) UnmarshalJSON(data []byte) error {
 
 // MarshalJSON writes documented and additional members.
 func (v GetKeyGenericResponseBodyLogItem) MarshalJSON() ([]byte, error) {
-	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+6)
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+8)
 	for k, x := range v.AdditionalProperties {
 		fields[k] = x
 	}
@@ -152259,6 +154694,20 @@ func (v GetKeyGenericResponseBodyLogItem) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	fields["ip"] = data
+	if v.IsCached.Present {
+		data, err = json.Marshal(v.IsCached)
+		if err != nil {
+			return nil, err
+		}
+		fields["is_cached"] = data
+	}
+	if v.Parameters.Present {
+		data, err = json.Marshal(v.Parameters)
+		if err != nil {
+			return nil, err
+		}
+		fields["parameters"] = data
+	}
 	data, err = json.Marshal(v.Selections)
 	if err != nil {
 		return nil, err
@@ -157203,6 +159652,64 @@ func (v GetKeyGenericResponseBodyLogItemID) WhichName() string {
 	return ""
 }
 
+// GetKeyGenericResponseBodyLogItemParametersItem is generated from the pinned official Torn contract.
+type GetKeyGenericResponseBodyLogItemParametersItem struct {
+	Name  KeyLogParameterNameEnum `json:"name"`
+	Value string                  `json:"value"`
+	// AdditionalProperties keeps undocumented members byte-for-byte.
+	AdditionalProperties map[string]json.RawMessage `json:"-"`
+}
+
+// UnmarshalJSON decodes tolerantly: undocumented members are kept and enum values are open.
+func (v *GetKeyGenericResponseBodyLogItemParametersItem) UnmarshalJSON(data []byte) error {
+	fields, err := contract.SplitObject(data)
+	if err != nil {
+		return err
+	}
+	type plain GetKeyGenericResponseBodyLogItemParametersItem
+	var out plain
+	if raw, ok := fields["name"]; ok {
+		if err := contract.DecodeString(raw, (*string)(&out.Name)); err != nil {
+			return contract.At(err, "name")
+		}
+		delete(fields, "name")
+	} else {
+		return contract.Missing("name")
+	}
+	if raw, ok := fields["value"]; ok {
+		if err := contract.DecodeString(raw, &out.Value); err != nil {
+			return contract.At(err, "value")
+		}
+		delete(fields, "value")
+	} else {
+		return contract.Missing("value")
+	}
+	out.AdditionalProperties = fields
+	*v = GetKeyGenericResponseBodyLogItemParametersItem(out)
+	return nil
+}
+
+// MarshalJSON writes documented and additional members.
+func (v GetKeyGenericResponseBodyLogItemParametersItem) MarshalJSON() ([]byte, error) {
+	fields := make(map[string]json.RawMessage, len(v.AdditionalProperties)+2)
+	for k, x := range v.AdditionalProperties {
+		fields[k] = x
+	}
+	var data []byte
+	var err error
+	data, err = json.Marshal(v.Name)
+	if err != nil {
+		return nil, err
+	}
+	fields["name"] = data
+	data, err = json.Marshal(v.Value)
+	if err != nil {
+		return nil, err
+	}
+	fields["value"] = data
+	return json.Marshal(fields)
+}
+
 // GetMarketGenericResponseBodyBazaarVariant1 is generated from the pinned official Torn contract.
 // Which reports the matching variant and AsVariantN decodes it.
 type GetMarketGenericResponseBodyBazaarVariant1 struct {
@@ -157726,16 +160233,19 @@ type GetTornGenericResponseBodyStatsCommunication struct {
 	ForumPosts          int64           `json:"forum_posts"`
 	ForumThreads        int64           `json:"forum_threads"`
 	Friends             Optional[int64] `json:"friends"`
-	MailsCoworkers      int64           `json:"mails_coworkers"`
-	MailsFaction        int64           `json:"mails_faction"`
-	MailsFriends        int64           `json:"mails_friends"`
-	MailsSpouses        int64           `json:"mails_spouses"`
-	MailsTotal          int64           `json:"mails_total"`
-	Messages            int64           `json:"messages"`
-	PersonalsPlaced     int64           `json:"personals_placed"`
-	Spouses             Optional[int64] `json:"spouses"`
-	TotalEvents         int64           `json:"total_events"`
-	TotalMessages       int64           `json:"total_messages"`
+	// MailsCoworkers may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	MailsCoworkers Optional[int64] `json:"mails_coworkers"`
+	MailsFaction   int64           `json:"mails_faction"`
+	// MailsFriends may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	MailsFriends Optional[int64] `json:"mails_friends"`
+	// MailsSpouses may be absent although the official contract requires it (spec/shared/spec-overrides.json).
+	MailsSpouses    Optional[int64] `json:"mails_spouses"`
+	MailsTotal      int64           `json:"mails_total"`
+	Messages        int64           `json:"messages"`
+	PersonalsPlaced int64           `json:"personals_placed"`
+	Spouses         Optional[int64] `json:"spouses"`
+	TotalEvents     int64           `json:"total_events"`
+	TotalMessages   int64           `json:"total_messages"`
 	// AdditionalProperties keeps undocumented members byte-for-byte.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
 }
@@ -157841,12 +160351,10 @@ func (v *GetTornGenericResponseBodyStatsCommunication) UnmarshalJSON(data []byte
 		delete(fields, "friends")
 	}
 	if raw, ok := fields["mails_coworkers"]; ok {
-		if err := contract.DecodeInt(raw, &out.MailsCoworkers); err != nil {
+		if err := contract.DecodeInto(raw, &out.MailsCoworkers); err != nil {
 			return contract.At(err, "mails_coworkers")
 		}
 		delete(fields, "mails_coworkers")
-	} else {
-		return contract.Missing("mails_coworkers")
 	}
 	if raw, ok := fields["mails_faction"]; ok {
 		if err := contract.DecodeInt(raw, &out.MailsFaction); err != nil {
@@ -157857,20 +160365,16 @@ func (v *GetTornGenericResponseBodyStatsCommunication) UnmarshalJSON(data []byte
 		return contract.Missing("mails_faction")
 	}
 	if raw, ok := fields["mails_friends"]; ok {
-		if err := contract.DecodeInt(raw, &out.MailsFriends); err != nil {
+		if err := contract.DecodeInto(raw, &out.MailsFriends); err != nil {
 			return contract.At(err, "mails_friends")
 		}
 		delete(fields, "mails_friends")
-	} else {
-		return contract.Missing("mails_friends")
 	}
 	if raw, ok := fields["mails_spouses"]; ok {
-		if err := contract.DecodeInt(raw, &out.MailsSpouses); err != nil {
+		if err := contract.DecodeInto(raw, &out.MailsSpouses); err != nil {
 			return contract.At(err, "mails_spouses")
 		}
 		delete(fields, "mails_spouses")
-	} else {
-		return contract.Missing("mails_spouses")
 	}
 	if raw, ok := fields["mails_total"]; ok {
 		if err := contract.DecodeInt(raw, &out.MailsTotal); err != nil {
@@ -157995,26 +160499,32 @@ func (v GetTornGenericResponseBodyStatsCommunication) MarshalJSON() ([]byte, err
 		}
 		fields["friends"] = data
 	}
-	data, err = json.Marshal(v.MailsCoworkers)
-	if err != nil {
-		return nil, err
+	if v.MailsCoworkers.Present {
+		data, err = json.Marshal(v.MailsCoworkers)
+		if err != nil {
+			return nil, err
+		}
+		fields["mails_coworkers"] = data
 	}
-	fields["mails_coworkers"] = data
 	data, err = json.Marshal(v.MailsFaction)
 	if err != nil {
 		return nil, err
 	}
 	fields["mails_faction"] = data
-	data, err = json.Marshal(v.MailsFriends)
-	if err != nil {
-		return nil, err
+	if v.MailsFriends.Present {
+		data, err = json.Marshal(v.MailsFriends)
+		if err != nil {
+			return nil, err
+		}
+		fields["mails_friends"] = data
 	}
-	fields["mails_friends"] = data
-	data, err = json.Marshal(v.MailsSpouses)
-	if err != nil {
-		return nil, err
+	if v.MailsSpouses.Present {
+		data, err = json.Marshal(v.MailsSpouses)
+		if err != nil {
+			return nil, err
+		}
+		fields["mails_spouses"] = data
 	}
-	fields["mails_spouses"] = data
 	data, err = json.Marshal(v.MailsTotal)
 	if err != nil {
 		return nil, err

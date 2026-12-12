@@ -255,7 +255,7 @@ func TestRawConvenienceHelperDispatch(t *testing.T) {
 		}
 		count++
 	}
-	if count != 228 {
+	if count != 229 {
 		t.Fatalf("raw helper dispatch inventory %d", count)
 	}
 }

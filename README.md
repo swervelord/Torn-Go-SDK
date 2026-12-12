@@ -4,13 +4,13 @@ A typed Go client for the [Torn API](https://www.torn.com/api.html): every
 v2 endpoint as a typed method, selection batching, pagination, key rotation
 and rate limiting built in. No third-party dependencies.
 
-Supports **Torn API v2 6.22.0**, plus v1 for selections that only exist
+Supports **Torn API v2 6.24.1**, plus v1 for selections that only exist
 there. API reference: [pkg.go.dev](https://pkg.go.dev/github.com/swervelord/Torn-Go-SDK).
 
 ## Install
 
 ```sh
-go get github.com/swervelord/Torn-Go-SDK@v1.0.0
+go get github.com/swervelord/Torn-Go-SDK@v1.1.0
 ```
 
 Requires Go 1.23 or later.
@@ -164,6 +164,28 @@ for {
 }
 ```
 
+Attacks and revives can page by ID instead of timestamp (`sortby=id`; `From`
+and `To` are then IDs), and forum search pages through Torn's cursor links:
+
+```go
+byID := models.GetMyAttacksParamSortbyID
+for attack, err := range client.GetMyAttacksItems(ctx, torn.GetMyAttacksParams{Sortby: &byID}, torn.PageOptions{MaxPages: 2}) {
+	if err != nil {
+		return err
+	}
+	fmt.Println(attack.ID, attack.Result)
+}
+
+// Public key; 20 posts per page and at most 20 searches per player per minute.
+query, titles := `+xanax -sell "buy now"`, models.SearchForumPostsParamFiltersTitles
+for post, err := range client.SearchForumPostsItems(ctx, torn.SearchForumPostsParams{Name: &query, Filters: &titles}, torn.PageOptions{MaxPages: 2}) {
+	if err != nil {
+		return err
+	}
+	fmt.Println(post.ThreadTitle, post.Author.Username)
+}
+```
+
 `GetMyLogsItems` works the same way and walks back through older logs
 without gaps or repeats. `PageOptions{Backward: true}` follows `prev` links
 instead of `next`. Every page goes through the rate limiter and retries.
@@ -202,6 +224,12 @@ default:
 | 8 | IP blocked | fails without retrying |
 | 12, 17, 24, 31 | temporary Torn errors | retries with backoff |
 
+Torn currently sends errors with HTTP 200. `Config.HTTPStatusCodes` sends
+`X-Http-Status-Codes: true` on v2 requests so errors carry their real status;
+Torn plans this as the v2 default on June 1, 2027. Either way a JSON error body
+becomes `*torn.APIError` with `Code` and the HTTP `StatusCode`; a non-JSON
+error response is `*torn.HTTPError`.
+
 When no usable key is left the call fails with `*torn.NoUsableKeysError`,
 which wraps the last Torn error. The other error types are
 `*torn.HTTPError`, `*torn.TransportError`, `*torn.DecodeError` (JSON path and
@@ -212,8 +240,9 @@ and `context.DeadlineExceeded`). `torn.IsRetryable`, `IsKeyError`,
 
 ## Rate limits & retries
 
-Torn allows 100 requests per minute per user (shared by all of that user's
-keys) and 5,000 per minute per IP. The client enforces both before sending:
+Torn allows 100 requests per user (shared by all of that user's keys) and
+5,000 per IP, each over a rolling 60 seconds: every request ages out on its
+own, with no fixed-minute reset. The client enforces both before sending:
 
 - Each key has a rolling 60-second budget of 100 requests
   (`Config.KeyPerMinute`). When it is spent, the client switches to a key
@@ -226,6 +255,12 @@ keys) and 5,000 per minute per IP. The client enforces both before sending:
   `Retry-After` is honored, and cancelling the context stops waiting at once.
 
 `Attempts`, `RetryDelay`, `Timeout` and `MaxConcurrency` on `Config` tune this.
+
+These budgets are local to one `Client`: other processes or services using the
+same user's keys or the same IP are invisible to it, and a key whose owner is
+unknown is budgeted on its own. Torn logs requests it answers from its own
+cache (`IsCached` in `key/log`), but those do not use key quota; responses
+from the SDK's optional cache make no request at all.
 
 ## Access levels
 

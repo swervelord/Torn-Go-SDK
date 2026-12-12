@@ -87,6 +87,10 @@ type APIError struct {
 	Message   string `json:"message"`
 	KeyHint   string `json:"key_hint,omitempty"`
 	Operation string `json:"operation,omitempty"`
+	// StatusCode is the HTTP status the error envelope arrived with: 200 by
+	// default, the real status with Config.HTTPStatusCodes. Zero when the
+	// error was not built from a response.
+	StatusCode int `json:"status,omitempty"`
 }
 
 func (e *APIError) Error() string { return fmt.Sprintf("Torn API error %d: %s", e.Code, e.Message) }

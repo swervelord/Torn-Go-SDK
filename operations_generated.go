@@ -661,6 +661,8 @@ type GetFactionGenericParams struct {
 	Cat *models.GetFactionGenericParamCat `json:"cat,omitempty"`
 	// Stat is the query parameter "stat".
 	Stat *models.FactionStatEnum `json:"stat,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetFactionGenericParamSortby `json:"sortby,omitempty"`
 	// Filters is the query parameter "filters".
 	Filters *models.GetFactionGenericParamFilters `json:"filters,omitempty"`
 	// Striptags is the query parameter "striptags".
@@ -679,7 +681,7 @@ type GetFactionGenericParams struct {
 func (v GetFactionGenericParams) String() string { return paramsString("GetFactionGenericParams", v) }
 
 var getFactionGenericParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"enum\":[\"all\",\"current\"],\"type\":\"string\"},{\"enum\":[\"all\",\"recruiting\",\"planning\",\"failure\",\"successful\",\"expired\",\"available\",\"completed\"],\"type\":\"string\"},{\"$ref\":\"#/components/schemas/FactionNewsCategory\"},{\"$ref\":\"#/components/schemas/FactionRankedWarsCategoryEnum\"},{\"$ref\":\"#/components/schemas/FactionArmoryCategoryEnum\"},{\"$ref\":\"#/components/schemas/ReportTypeEnum\"},{\"$ref\":\"#/components/schemas/FactionWarfareTypeEnum\"},{\"$ref\":\"#/components/schemas/FactionTerritoryWarsCategoryEnum\"}]},\"comment\":{\"type\":\"string\"},\"filters\":{\"enum\":[\"created_at\",\"executed_at\",\"ready_at\",\"expired_at\",\"incoming\",\"outgoing\"],\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/FactionId\"},{\"$ref\":\"#/components/schemas/FactionCrimeId\"},{\"$ref\":\"#/components/schemas/ChainId\"},{\"$ref\":\"#/components/schemas/RankedWarId\"},{\"$ref\":\"#/components/schemas/TerritoryWarId\"},{\"$ref\":\"#/components/schemas/RaidWarId\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/FactionSelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/FactionSelectionName\"},\"type\":\"array\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"stat\":{\"$ref\":\"#/components/schemas/FactionStatEnum\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"enum\":[\"all\",\"current\"],\"type\":\"string\"},{\"enum\":[\"all\",\"recruiting\",\"planning\",\"failure\",\"successful\",\"expired\",\"available\",\"completed\"],\"type\":\"string\"},{\"$ref\":\"#/components/schemas/FactionNewsCategory\"},{\"$ref\":\"#/components/schemas/FactionRankedWarsCategoryEnum\"},{\"$ref\":\"#/components/schemas/FactionArmoryCategoryEnum\"},{\"$ref\":\"#/components/schemas/ReportTypeEnum\"},{\"$ref\":\"#/components/schemas/FactionWarfareTypeEnum\"},{\"$ref\":\"#/components/schemas/FactionTerritoryWarsCategoryEnum\"}]},\"comment\":{\"type\":\"string\"},\"filters\":{\"enum\":[\"created_at\",\"executed_at\",\"ready_at\",\"expired_at\",\"incoming\",\"outgoing\"],\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/FactionId\"},{\"$ref\":\"#/components/schemas/FactionCrimeId\"},{\"$ref\":\"#/components/schemas/ChainId\"},{\"$ref\":\"#/components/schemas/RankedWarId\"},{\"$ref\":\"#/components/schemas/TerritoryWarId\"},{\"$ref\":\"#/components/schemas/RaidWarId\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/FactionSelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/FactionSelectionName\"},\"type\":\"array\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"enum\":[\"created_at\",\"executed_at\",\"ready_at\",\"expired_at\"],\"type\":\"string\"},\"stat\":{\"$ref\":\"#/components/schemas/FactionStatEnum\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetFactionGenericResponse is the decoded 200 response of getFactionGeneric.
@@ -760,6 +762,8 @@ func (c *Client) GetMyFactionApplications(ctx context.Context, params GetMyFacti
 type GetMyFactionAttacksParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyFactionAttacksParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -780,7 +784,7 @@ func (v GetMyFactionAttacksParams) String() string {
 }
 
 var getMyFactionAttacksParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyFactionAttacksResponse is the decoded 200 response of getMyFactionAttacks.
@@ -824,6 +828,8 @@ func (c *Client) GetMyFactionAttacksItems(ctx context.Context, params GetMyFacti
 type GetMyFactionAttacksSimplifiedParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyFactionAttacksSimplifiedParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -844,7 +850,7 @@ func (v GetMyFactionAttacksSimplifiedParams) String() string {
 }
 
 var getMyFactionAttacksSimplifiedParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":1000,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":1000,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyFactionAttacksSimplifiedResponse is the decoded 200 response of getMyFactionAttacksSimplified.
@@ -1206,6 +1212,8 @@ func (c *Client) GetMyFactionCrimeExp(ctx context.Context, params GetMyFactionCr
 type GetMyFactionOrganizedCrimesParams struct {
 	// Cat is the query parameter "cat".
 	Cat *models.GetMyFactionOrganizedCrimesParamCat `json:"cat,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyFactionOrganizedCrimesParamSortby `json:"sortby,omitempty"`
 	// Filters is the query parameter "filters".
 	Filters *models.GetMyFactionOrganizedCrimesParamFilters `json:"filters,omitempty"`
 	// Limit is the query parameter "limit".
@@ -1230,7 +1238,7 @@ func (v GetMyFactionOrganizedCrimesParams) String() string {
 }
 
 var getMyFactionOrganizedCrimesParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"cat\":{\"enum\":[\"all\",\"recruiting\",\"planning\",\"failure\",\"successful\",\"expired\",\"available\",\"completed\"],\"type\":\"string\"},\"comment\":{\"type\":\"string\"},\"filters\":{\"enum\":[\"created_at\",\"executed_at\",\"ready_at\",\"expired_at\"],\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":20,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"default\":0,\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"enum\":[\"all\",\"recruiting\",\"planning\",\"failure\",\"successful\",\"expired\",\"available\",\"completed\"],\"type\":\"string\"},\"comment\":{\"type\":\"string\"},\"filters\":{\"enum\":[\"created_at\",\"executed_at\",\"ready_at\",\"expired_at\"],\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":20,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"default\":0,\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"enum\":[\"created_at\",\"executed_at\",\"ready_at\",\"expired_at\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyFactionOrganizedCrimesResponse is the decoded 200 response of getMyFactionOrganizedCrimes.
@@ -1882,6 +1890,8 @@ func (c *Client) GetMyFactionReportsItems(ctx context.Context, params GetMyFacti
 type GetMyFactionRevivesParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyFactionRevivesParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -1904,7 +1914,7 @@ func (v GetMyFactionRevivesParams) String() string {
 }
 
 var getMyFactionRevivesParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyFactionRevivesResponse is the decoded 200 response of getMyFactionRevives.
@@ -1948,6 +1958,8 @@ func (c *Client) GetMyFactionRevivesItems(ctx context.Context, params GetMyFacti
 type GetMyFactionRevivesSimplifiedParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyFactionRevivesSimplifiedParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -1970,7 +1982,7 @@ func (v GetMyFactionRevivesSimplifiedParams) String() string {
 }
 
 var getMyFactionRevivesSimplifiedParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":1000,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":1000,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyFactionRevivesSimplifiedResponse is the decoded 200 response of getMyFactionRevivesSimplified.
@@ -3695,6 +3707,70 @@ func (c *Client) GetForumLookup(ctx context.Context, params GetForumLookupParams
 	}
 	err = c.decodeResponse("getForumLookup", "ForumLookupResponse", raw, &out, options)
 	return out, report, err
+}
+
+// SearchForumPostsParams contains documented parameters for GET /forum/search.
+type SearchForumPostsParams struct {
+	// Name is the query parameter "name".
+	Name *string `json:"name,omitempty"`
+	// Target is the query parameter "target".
+	Target *int64 `json:"target,omitempty"`
+	// Filters is the query parameter "filters".
+	Filters *models.SearchForumPostsParamFilters `json:"filters,omitempty"`
+	// Cat is the query parameter "cat".
+	Cat *models.ForumId `json:"cat,omitempty"`
+	// Striptags is the query parameter "striptags".
+	Striptags *models.SearchForumPostsParamStriptags `json:"striptags,omitempty"`
+	// Cursor is the query parameter "cursor".
+	Cursor *string `json:"cursor,omitempty"`
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.SearchForumPostsParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v SearchForumPostsParams) String() string { return paramsString("SearchForumPostsParams", v) }
+
+var searchForumPostsParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"$ref\":\"#/components/schemas/ForumId\"},\"comment\":{\"type\":\"string\"},\"cursor\":{\"type\":\"string\"},\"filters\":{\"default\":\"all\",\"enum\":[\"all\",\"titles\",\"original_posts\",\"replies\",\"polls\"],\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"target\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+})
+
+// SearchForumPostsResponse is the decoded 200 response of searchForumPosts.
+type SearchForumPostsResponse = models.ForumSearchResponse
+
+// SearchForumPosts executes operation searchForumPosts (GET /forum/search; key access: public) using its exact documented path.
+func (c *Client) SearchForumPosts(ctx context.Context, params SearchForumPostsParams, opts ...RequestOptions) (SearchForumPostsResponse, ExecutionReport, error) {
+	var out SearchForumPostsResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = searchForumPostsParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("searchForumPosts", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "searchForumPosts", Path: "/forum/search", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("searchForumPosts", "ForumSearchResponse", raw, &out, options)
+	return out, report, err
+}
+
+// SearchForumPostsPager pages through searchForumPosts by following _metadata.links. Params are validated before the first request.
+func (c *Client) SearchForumPostsPager(params SearchForumPostsParams, opts ...PageOptions) *Pager[SearchForumPostsResponse] {
+	p := newOperationPager[SearchForumPostsResponse](c, Operation{ID: "searchForumPosts", Path: "/forum/search", Method: "GET"}, params, "ForumSearchResponse", opts)
+	p.err = validatePagerParams("searchForumPosts", params, searchForumPostsParamsSchema())
+	return p
+}
+
+// SearchForumPostsItems iterates the "search" items of every searchForumPosts page. Stop early by breaking out of the loop.
+func (c *Client) SearchForumPostsItems(ctx context.Context, params SearchForumPostsParams, opts ...PageOptions) iter.Seq2[models.ForumSearchPost, error] {
+	return Items(ctx, c.SearchForumPostsPager(params, opts...), func(page SearchForumPostsResponse) []models.ForumSearchPost { return page.Search })
 }
 
 // GetForumAllThreadsParams contains documented parameters for GET /forum/threads.
@@ -7713,6 +7789,8 @@ func (c *Client) GetMyAmmo(ctx context.Context, params GetMyAmmoParams, opts ...
 type GetMyAttacksParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyAttacksParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -7731,7 +7809,7 @@ type GetMyAttacksParams struct {
 func (v GetMyAttacksParams) String() string { return paramsString("GetMyAttacksParams", v) }
 
 var getMyAttacksParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyAttacksResponse is the decoded 200 response of getMyAttacks.
@@ -7775,6 +7853,8 @@ func (c *Client) GetMyAttacksItems(ctx context.Context, params GetMyAttacksParam
 type GetMyAttacksSimplifiedParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyAttacksSimplifiedParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -7795,7 +7875,7 @@ func (v GetMyAttacksSimplifiedParams) String() string {
 }
 
 var getMyAttacksSimplifiedParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":1000,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":1000,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyAttacksSimplifiedResponse is the decoded 200 response of getMyAttacksSimplified.
@@ -10485,6 +10565,8 @@ func (c *Client) GetMyReportsItems(ctx context.Context, params GetMyReportsParam
 type GetMyRevivesParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyRevivesParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -10505,7 +10587,7 @@ type GetMyRevivesParams struct {
 func (v GetMyRevivesParams) String() string { return paramsString("GetMyRevivesParams", v) }
 
 var getMyRevivesParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":20,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":20,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyRevivesResponse is the decoded 200 response of getMyRevives.
@@ -10549,6 +10631,8 @@ func (c *Client) GetMyRevivesItems(ctx context.Context, params GetMyRevivesParam
 type GetMyRevivesSimplifiedParams struct {
 	// Filters is the query parameter "filters".
 	Filters *[]models.ApiFiltersAttacksRevivesEnum `json:"filters,omitempty"`
+	// Sortby is the query parameter "sortby".
+	Sortby *models.GetMyRevivesSimplifiedParamSortby `json:"sortby,omitempty"`
 	// Limit is the query parameter "limit".
 	Limit *int64 `json:"limit,omitempty"`
 	// Sort is the query parameter "sort".
@@ -10571,7 +10655,7 @@ func (v GetMyRevivesSimplifiedParams) String() string {
 }
 
 var getMyRevivesSimplifiedParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":20,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"filters\":{\"items\":{\"$ref\":\"#/components/schemas/ApiFiltersAttacksRevivesEnum\"},\"type\":\"array\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":20,\"format\":\"int32\",\"maximum\":1000,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"sortby\":{\"default\":\"timestamp\",\"enum\":[\"timestamp\",\"id\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetMyRevivesSimplifiedResponse is the decoded 200 response of getMyRevivesSimplified.
@@ -12073,6 +12157,7 @@ var Operations = []Operation{
 	{ID: "getForumGeneric", Path: "/forum", Method: "GET", CSV: false},
 	{ID: "getForumCategories", Path: "/forum/categories", Method: "GET", CSV: false},
 	{ID: "getForumLookup", Path: "/forum/lookup", Method: "GET", CSV: false},
+	{ID: "searchForumPosts", Path: "/forum/search", Method: "GET", CSV: false},
 	{ID: "getForumAllThreads", Path: "/forum/threads", Method: "GET", CSV: false},
 	{ID: "getForumTimestamp", Path: "/forum/timestamp", Method: "GET", CSV: false},
 	{ID: "getForumThreads", Path: "/forum/{categoryIds}/threads", Method: "GET", CSV: false},
@@ -12280,6 +12365,7 @@ var operationListFields = map[string]string{
 	"getFactionRaidsHistory":        "raids",
 	"getFactionRankedWarsHistory":   "rankedwars",
 	"getForumGeneric":               "",
+	"searchForumPosts":              "search",
 	"getForumAllThreads":            "threads",
 	"getForumThreads":               "threads",
 	"getForumThreadPosts":           "posts",
@@ -12399,6 +12485,7 @@ var operationMetadata = map[string]OperationMetadata{
 	"getForumGeneric":                   {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "GetForumGenericResponseBody", Path: "/forum"},
 	"getForumCategories":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "ForumCategoriesResponse", Path: "/forum/categories"},
 	"getForumLookup":                    {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "ForumLookupResponse", Path: "/forum/lookup"},
+	"searchForumPosts":                  {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "ForumSearchResponse", Path: "/forum/search"},
 	"getForumAllThreads":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "ForumThreadsResponse", Path: "/forum/threads"},
 	"getForumTimestamp":                 {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TimestampResponse", Path: "/forum/timestamp"},
 	"getForumThreads":                   {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "ForumThreadsResponse", Path: "/forum/{categoryIds}/threads"},
@@ -12578,8 +12665,8 @@ var operationMetadata = map[string]OperationMetadata{
 	"getMyDetailedTrade":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: false, ResponseSchema: "UserTradeResponse", Path: "/user/{tradeId}/trade"},
 }
 
-// SpecSHA256 is the SHA-256 of the pinned OpenAPI document spec/openapi-6.22.0.json.
-const SpecSHA256 = "62381b31be154d683001af940314ff9f666f16c1f3ff85f6b63c36267c8796fd"
+// SpecSHA256 is the SHA-256 of the pinned OpenAPI document spec/openapi-6.24.1.json.
+const SpecSHA256 = "52bf2ba3d46a1dc569e2f5779fc31f1b719cd5d88f1ef980476eff79606623f8"
 
 // DefaultCacheTTLSeconds is the response lifetime the pinned specification documents for every
 // response (info.description); it is the default Config.CacheTTL for operations without
@@ -12944,6 +13031,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 	},
 	"getForumLookup": func(raw []byte) (any, error) {
 		var out GetForumLookupResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
+	"searchForumPosts": func(raw []byte) (any, error) {
+		var out SearchForumPostsResponse
 		err := decodeModel(raw, &out)
 		return &out, err
 	},

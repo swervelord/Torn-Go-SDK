@@ -3,6 +3,32 @@
 All notable changes to this module are documented here. The project follows
 [semantic versioning](https://semver.org/).
 
+## 1.1.0 — 2026-12-12
+
+- Supports Torn API v2 6.24.1 (250 operations, 786 schemas).
+- `ForumSearch`, `Forum().Search`, `SearchForumPosts` and its pager/items
+  iterator for `GET /v2/forum/search` (public key). The selection is
+  standalone, so batches send it as its own request. Up to 20 posts per page;
+  Torn allows 20 searches per player per minute (code 5).
+- `Sortby` on faction crimes (`created_at`, `executed_at`, `ready_at`,
+  `expired_at`) and on user and faction `attacks`, `attacksfull`, `revives`
+  and `revivesFull` (`timestamp` or `id`). Crime `filters=<field>` and
+  attack/revive `filters=idFilter` still work but are deprecated; the current
+  spec removes them on July 1, 2027 (Torn's December 8 post said June 1).
+- `Config.HTTPStatusCodes` opts in to `X-Http-Status-Codes: true` on v2 (off
+  by default). A Torn error envelope on a non-2xx response is now an
+  `*APIError` (previously `*HTTPError`), and `APIError.StatusCode` carries the
+  HTTP status. Without the opt-in Torn keeps answering 200, so behavior is
+  unchanged until Torn switches the default.
+- Key-log rows gain `IsCached` and `Parameters`; organized-crime reward items
+  gain `Uids`. They are optional in tolerant decoding so payloads stored
+  earlier still decode; strict validation reports them as missing.
+- `torn/stats` communication accepts the January 1, 2027 shape without
+  `mails_friends`, `mails_coworkers` and `mails_spouses` in tolerant mode.
+- Compatibility notes: adding `APIError.StatusCode` breaks only unkeyed
+  `APIError{...}` literals, and the three `torn/stats` `Mails*` fields above
+  change from `int64` to `models.Optional[int64]`.
+
 ## 1.0.0 — 2026-12-05
 
 First stable release, generated from the Torn API v2 OpenAPI specification

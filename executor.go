@@ -206,6 +206,9 @@ func (c *Client) send(ctx context.Context, op Operation, params any, opts Reques
 		// V1 and v2 both authenticate with the header; no key is ever
 		// placed in a URL.
 		req.Header.Set("Authorization", "ApiKey "+l.secret)
+		if c.cfg.HTTPStatusCodes && version == "v2" {
+			req.Header.Set("X-Http-Status-Codes", "true")
+		}
 		if op.CSV {
 			req.Header.Set("Accept", "text/csv")
 		}
@@ -240,6 +243,14 @@ func (c *Client) send(ctx context.Context, op Operation, params any, opts Reques
 		if resp != nil {
 			after = parseRetryAfter(resp.Header.Get("Retry-After"), c.cfg.Scheduler.Now())
 		}
+		// Torn's JSON error envelope wins over the HTTP status: it arrives as
+		// 200 by default and with its real status when HTTPStatusCodes is on.
+		var apiErr *APIError
+		if sendErr == nil && readErr == nil {
+			if apiErr = c.apiError(body, op.ID, l.secret); apiErr != nil {
+				apiErr.StatusCode = resp.StatusCode
+			}
+		}
 		switch {
 		case sendErr != nil:
 			last = &TransportError{Message: "Torn request transport failed", Cause: sanitizeTransport(sendErr)}
@@ -247,7 +258,7 @@ func (c *Client) send(ctx context.Context, op Operation, params any, opts Reques
 		case readErr != nil:
 			last = &TransportError{Message: "Torn response read failed", Cause: sanitizeTransport(readErr)}
 			retry, backoff = true, true
-		case resp.StatusCode < 200 || resp.StatusCode >= 300:
+		case apiErr == nil && (resp.StatusCode < 200 || resp.StatusCode >= 300):
 			last = &HTTPError{StatusCode: resp.StatusCode, RetryAfter: after}
 			retry = retryHTTPStatuses[resp.StatusCode]
 			if after > 0 {
@@ -256,7 +267,6 @@ func (c *Client) send(ctx context.Context, op Operation, params any, opts Reques
 				backoff = true
 			}
 		default:
-			apiErr := c.apiError(body, op.ID, l.secret)
 			if apiErr == nil {
 				c.emit(c.cfg.Hooks.OnResponse, event)
 				if op.CSV {

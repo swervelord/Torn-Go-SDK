@@ -377,5 +377,5 @@
   ],
   "scope": "All audited official v2 schemas and operations; documented selection routing. Unspecified v1 payloads and open log maps cannot be claimed fully statically typed.",
   "source": "https://www.torn.com/swagger/openapi.json",
-  "version": "6.22.0"
+  "version": "6.24.1"
 }

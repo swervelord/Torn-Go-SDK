@@ -14,6 +14,22 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(AmmoId)
 	case "ApiError":
 		out = new(ApiError)
+	case "ApiError400":
+		out = new(ApiError400)
+	case "ApiError401":
+		out = new(ApiError401)
+	case "ApiError403":
+		out = new(ApiError403)
+	case "ApiError404":
+		out = new(ApiError404)
+	case "ApiError409":
+		out = new(ApiError409)
+	case "ApiError429":
+		out = new(ApiError429)
+	case "ApiError500":
+		out = new(ApiError500)
+	case "ApiError503":
+		out = new(ApiError503)
 	case "ApiFiltersAttacksRevivesEnum":
 		out = new(ApiFiltersAttacksRevivesEnum)
 	case "ApiKeyAccessTypeEnum":
@@ -550,6 +566,10 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(ForumPostId)
 	case "ForumPostsResponse":
 		out = new(ForumPostsResponse)
+	case "ForumSearchPost":
+		out = new(ForumSearchPost)
+	case "ForumSearchResponse":
+		out = new(ForumSearchResponse)
 	case "ForumSelectionName":
 		out = new(ForumSelectionName)
 	case "ForumSubscribedThread":
@@ -628,6 +648,8 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(KeyInfoAvailableLog)
 	case "KeyInfoResponse":
 		out = new(KeyInfoResponse)
+	case "KeyLogParameterNameEnum":
+		out = new(KeyLogParameterNameEnum)
 	case "KeyLogResponse":
 		out = new(KeyLogResponse)
 	case "KeySelectionName":

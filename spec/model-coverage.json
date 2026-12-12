@@ -1,6 +1,6 @@
 {
-  "componentSchemaCount": 775,
-  "operationCount": 249,
+  "componentSchemaCount": 786,
+  "operationCount": 250,
   "operations": [
     {
       "operationId": "getCompanyGeneric",
@@ -749,6 +749,17 @@
       "csv": false,
       "stability": "Stable",
       "accessLevel": "public"
+    },
+    {
+      "operationId": "searchForumPosts",
+      "path": "/forum/search",
+      "method": "GET",
+      "params": "SearchForumPostsParams",
+      "response": "SearchForumPostsResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "public",
+      "paginated": true
     },
     {
       "operationId": "getForumAllThreads",
@@ -2582,6 +2593,14 @@
   "schemas": {
     "AmmoId": "models.AmmoId",
     "ApiError": "models.ApiError",
+    "ApiError400": "models.ApiError400",
+    "ApiError401": "models.ApiError401",
+    "ApiError403": "models.ApiError403",
+    "ApiError404": "models.ApiError404",
+    "ApiError409": "models.ApiError409",
+    "ApiError429": "models.ApiError429",
+    "ApiError500": "models.ApiError500",
+    "ApiError503": "models.ApiError503",
     "ApiFiltersAttacksRevivesEnum": "models.ApiFiltersAttacksRevivesEnum",
     "ApiKeyAccessTypeEnum": "models.ApiKeyAccessTypeEnum",
     "ApplicationStatusEnum": "models.ApplicationStatusEnum",
@@ -2850,6 +2869,8 @@
     "ForumPost": "models.ForumPost",
     "ForumPostId": "models.ForumPostId",
     "ForumPostsResponse": "models.ForumPostsResponse",
+    "ForumSearchPost": "models.ForumSearchPost",
+    "ForumSearchResponse": "models.ForumSearchResponse",
     "ForumSelectionName": "models.ForumSelectionName",
     "ForumSubscribedThread": "models.ForumSubscribedThread",
     "ForumSubscribedThreadPostsCount": "models.ForumSubscribedThreadPostsCount",
@@ -2889,6 +2910,7 @@
     "JobTypeEnum": "models.JobTypeEnum",
     "KeyInfoAvailableLog": "models.KeyInfoAvailableLog",
     "KeyInfoResponse": "models.KeyInfoResponse",
+    "KeyLogParameterNameEnum": "models.KeyLogParameterNameEnum",
     "KeyLogResponse": "models.KeyLogResponse",
     "KeySelectionName": "models.KeySelectionName",
     "LogCategoryId": "models.LogCategoryId",
@@ -3356,5 +3378,5 @@
     "UserWorkStatsResponse": "models.UserWorkStatsResponse",
     "WeaponBonusEnum": "models.WeaponBonusEnum"
   },
-  "version": "6.22.0"
+  "version": "6.24.1"
 }

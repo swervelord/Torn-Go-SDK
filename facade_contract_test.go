@@ -19,8 +19,8 @@ import (
 // custom decoders, mixed-shape endpoints, aliases, and CSV helpers. Response
 // acceptance remains covered independently by model/compatibility contract tests.
 func TestEveryTypedFacadeReachesTransport(t *testing.T) {
-	definitions := loadContract(t, "6.22.0").Components.Schemas
-	data, e := os.ReadFile("spec/openapi-6.22.0.json")
+	definitions := loadContract(t, "6.24.1").Components.Schemas
+	data, e := os.ReadFile("spec/openapi-6.24.1.json")
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -97,7 +97,7 @@ func TestEveryTypedFacadeReachesTransport(t *testing.T) {
 			}
 		})
 	}
-	if count != 214 {
+	if count != 215 {
 		t.Fatal(fmt.Sprintf("typed facade inventory%d", count))
 	}
 }

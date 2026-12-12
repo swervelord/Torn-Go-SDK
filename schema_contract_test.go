@@ -227,7 +227,7 @@ func TestOfficialModelAcceptanceBoundaries(t *testing.T) {
 		version  string
 		validate func(string, []byte) error
 		count    int
-	}{{"6.22.0", models.Validate, 775}, {"6.22.0", models.ValidateStrict, 775}} {
+	}{{"6.24.1", models.Validate, 786}, {"6.24.1", models.ValidateStrict, 786}} {
 		t.Run(tc.version, func(t *testing.T) {
 			d := loadContract(t, tc.version)
 			if len(d.Components.Schemas) != tc.count {
@@ -257,7 +257,7 @@ func TestOfficialModelAcceptanceBoundaries(t *testing.T) {
 }
 
 func TestOfficialRequiredAndEnumRejection(t *testing.T) {
-	d := loadContract(t, "6.22.0")
+	d := loadContract(t, "6.24.1")
 	checked := 0
 	for name, s := range d.Components.Schemas {
 		s = contractResolve(s, d.Components.Schemas)

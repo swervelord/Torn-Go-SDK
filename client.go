@@ -81,6 +81,12 @@ type Config struct {
 	BaseURL, LegacyBaseURL string
 	// UserAgent defaults to "Torn-Go-SDK/<SDKVersion>".
 	UserAgent string
+	// HTTPStatusCodes opts in to Torn's v2 HTTP status codes by sending
+	// "X-Http-Status-Codes: true" on v2 requests (never v1). Torn then
+	// answers errors with their real status instead of 200; the JSON error
+	// envelope is decoded into *APIError either way. Torn announced this
+	// becomes the v2 default on June 1, 2027. Default false.
+	HTTPStatusCodes bool
 	// HTTPClient is copied; redirects are never followed and requests never
 	// go through a proxy: Torn does not allow API traffic to be routed through
 	// proxies, so the SDK clears Transport.Proxy (HTTP(S)_PROXY are
@@ -164,7 +170,7 @@ func (c Config) Format(f fmt.State, _ rune) { _, _ = f.Write([]byte(c.String()))
 // TORN_NETWORK_RETRY_BACKOFF_MS, TORN_ATTEMPTS / TORN_MAX_ATTEMPTS,
 // TORN_CONCURRENCY / TORN_MAX_IN_FLIGHT, TORN_RATE_LIMIT_PER_KEY_PER_MIN,
 // TORN_RATE_LIMIT_PER_IP_PER_MIN, TORN_CACHE_TTL_SECS (enables an in-memory response cache
-// with that default TTL) and TORN_VALIDATION (tolerant or strict, the
+// with that default TTL), TORN_HTTP_STATUS_CODES (true opts in to Config.HTTPStatusCodes) and TORN_VALIDATION (tolerant or strict, the
 // client-wide decode mode).
 func ConfigFromEnv() (Config, error) { return configFromEnv(".env") }
 
@@ -232,6 +238,13 @@ func configFromEnv(dotenv string) (Config, error) {
 	}
 	if len(c.APIKeys) == 0 {
 		return c, errors.New("no API key: set TORN_API_KEYS or TORN_API_KEY (environment or .env)")
+	}
+	switch v := strings.ToLower(get("TORN_HTTP_STATUS_CODES")); v {
+	case "", "0", "false", "no", "off":
+	case "1", "true", "yes", "on":
+		c.HTTPStatusCodes = true
+	default:
+		return c, errors.New("invalid TORN_HTTP_STATUS_CODES: want true or false")
 	}
 	switch v := strings.ToLower(get("TORN_VALIDATION")); v {
 	case "", "tolerant":

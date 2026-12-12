@@ -1917,6 +1917,27 @@
     },
     {
       "csv": false,
+      "public_api": "(*torn.Client).RawForumSearch",
+      "resource": "forum",
+      "returns": [
+        "ExecutionResult",
+        "error"
+      ],
+      "selection": "search"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).ForumSearch",
+      "resource": "forum",
+      "returns": [
+        "models.ForumSearchResponse",
+        "ExecutionReport",
+        "error"
+      ],
+      "selection": "search"
+    },
+    {
+      "csv": false,
       "public_api": "(*torn.Client).RawForumThread",
       "resource": "forum",
       "returns": [
@@ -5728,6 +5749,14 @@
       ]
     },
     {
+      "public_api": "(*torn.Client).Search",
+      "returns": [
+        "models.ForumSearchResponse",
+        "ExecutionReport",
+        "error"
+      ]
+    },
+    {
       "public_api": "(*torn.Client).Thread",
       "returns": [
         "models.ForumThreadResponse",
@@ -7041,8 +7070,8 @@
     }
   ],
   "current": {
-    "componentSchemaCount": 775,
-    "operationCount": 249,
+    "componentSchemaCount": 786,
+    "operationCount": 250,
     "operations": [
       {
         "accessLevel": "public",
@@ -7863,6 +7892,18 @@
         "public_api": "(*torn.Client).GetForumLookup",
         "response": "GetForumLookupResponse",
         "stability": "Stable"
+      },
+      {
+        "accessLevel": "public",
+        "csv": false,
+        "method": "GET",
+        "operationId": "searchForumPosts",
+        "paginated": true,
+        "params": "SearchForumPostsParams",
+        "path": "/forum/search",
+        "public_api": "(*torn.Client).SearchForumPosts",
+        "response": "SearchForumPostsResponse",
+        "stability": "Unstable"
       },
       {
         "accessLevel": "public",
@@ -9873,6 +9914,14 @@
     "schemas": {
       "AmmoId": "models.AmmoId",
       "ApiError": "models.ApiError",
+      "ApiError400": "models.ApiError400",
+      "ApiError401": "models.ApiError401",
+      "ApiError403": "models.ApiError403",
+      "ApiError404": "models.ApiError404",
+      "ApiError409": "models.ApiError409",
+      "ApiError429": "models.ApiError429",
+      "ApiError500": "models.ApiError500",
+      "ApiError503": "models.ApiError503",
       "ApiFiltersAttacksRevivesEnum": "models.ApiFiltersAttacksRevivesEnum",
       "ApiKeyAccessTypeEnum": "models.ApiKeyAccessTypeEnum",
       "ApplicationStatusEnum": "models.ApplicationStatusEnum",
@@ -10141,6 +10190,8 @@
       "ForumPost": "models.ForumPost",
       "ForumPostId": "models.ForumPostId",
       "ForumPostsResponse": "models.ForumPostsResponse",
+      "ForumSearchPost": "models.ForumSearchPost",
+      "ForumSearchResponse": "models.ForumSearchResponse",
       "ForumSelectionName": "models.ForumSelectionName",
       "ForumSubscribedThread": "models.ForumSubscribedThread",
       "ForumSubscribedThreadPostsCount": "models.ForumSubscribedThreadPostsCount",
@@ -10180,6 +10231,7 @@
       "JobTypeEnum": "models.JobTypeEnum",
       "KeyInfoAvailableLog": "models.KeyInfoAvailableLog",
       "KeyInfoResponse": "models.KeyInfoResponse",
+      "KeyLogParameterNameEnum": "models.KeyLogParameterNameEnum",
       "KeyLogResponse": "models.KeyLogResponse",
       "KeySelectionName": "models.KeySelectionName",
       "LogCategoryId": "models.LogCategoryId",
@@ -10647,7 +10699,7 @@
       "UserWorkStatsResponse": "models.UserWorkStatsResponse",
       "WeaponBonusEnum": "models.WeaponBonusEnum"
     },
-    "version": "6.22.0"
+    "version": "6.24.1"
   },
   "limits": "Inventory coverage is distinct from code branch coverage and all possible live game states. See spec/typing-report.json for unspecified values.",
   "routing": {
@@ -10949,6 +11001,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "timestamp",
               "to"
             ],
@@ -10975,6 +11028,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "timestamp",
               "to"
             ],
@@ -11263,6 +11317,7 @@
               "limit",
               "offset",
               "sort",
+              "sortby",
               "timestamp",
               "to"
             ],
@@ -11713,6 +11768,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "striptags",
               "timestamp",
               "to"
@@ -11740,6 +11796,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "striptags",
               "timestamp",
               "to"
@@ -12243,6 +12300,33 @@
         "name": "posts",
         "resource": "forum",
         "standalone": false
+      },
+      {
+        "csv": false,
+        "endpoints": [
+          {
+            "id": "searchForumPosts",
+            "parameters": [
+              "cat",
+              "comment",
+              "cursor",
+              "filters",
+              "key",
+              "name",
+              "striptags",
+              "target",
+              "timestamp"
+            ],
+            "path": "/forum/search",
+            "required": null,
+            "schema": "ForumSearchResponse"
+          }
+        ],
+        "generic": false,
+        "legacy": false,
+        "name": "search",
+        "resource": "forum",
+        "standalone": true
       },
       {
         "csv": false,
@@ -13958,6 +14042,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "timestamp",
               "to"
             ],
@@ -13984,6 +14069,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "timestamp",
               "to"
             ],
@@ -15537,6 +15623,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "striptags",
               "timestamp",
               "to"
@@ -15564,6 +15651,7 @@
               "key",
               "limit",
               "sort",
+              "sortby",
               "striptags",
               "timestamp",
               "to"
@@ -15844,9 +15932,9 @@
         "standalone": false
       }
     ],
-    "capability_helpers": 214,
+    "capability_helpers": 215,
     "derivation": "Selection enums plus exact endpoint path tails; generic support requires response schema membership in generic anyOf. oneOf response bodies use their first (default) branch. Standalone from endpoint description. CSV from content type. Legacy only for enum selections without exact v2 endpoint.",
-    "raw_helpers": 228,
+    "raw_helpers": 229,
     "selection_aliases": [
       {
         "name": "dirtbombs",
@@ -15862,7 +15950,7 @@
       }
     ],
     "source": "https://www.torn.com/swagger/openapi.json",
-    "typed_helpers": 214,
+    "typed_helpers": 215,
     "v1_catalog": [
       {
         "legacy_only": false,
@@ -16786,6 +16874,6 @@
       }
     ],
     "v1_evidence": "Maintained SDK compatibility selection inventory. Current official schema descriptions corroborate legacy-only names and fallback notes; current v2 path/enum membership corroborates migrated names. A complete authenticated v1 specification is unavailable, so catalog membership is a compatibility routing promise, not authoritative validation of every v1 payload schema. Resources without explicit entries never receive automatic v1 fallback.",
-    "version": "6.22.0"
+    "version": "6.24.1"
   }
 }
