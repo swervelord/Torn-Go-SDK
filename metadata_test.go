@@ -40,7 +40,7 @@ func TestOperationMetadataMatchesOfficialContract(t *testing.T) {
 	if err := json.Unmarshal(sharedData, &shared); err != nil {
 		t.Fatal(err)
 	}
-	if len(shared.Operations) != 250 || shared.SpecVersion != torn.APIVersion {
+	if len(shared.Operations) != 256 || shared.SpecVersion != torn.APIVersion {
 		t.Fatalf("shared access levels: %d operations, spec %q", len(shared.Operations), shared.SpecVersion)
 	}
 	count := 0
@@ -64,7 +64,7 @@ func TestOperationMetadataMatchesOfficialContract(t *testing.T) {
 			}
 		}
 	}
-	if count != 250 || len(torn.Operations) != 250 {
+	if count != 256 || len(torn.Operations) != 256 {
 		t.Fatalf("metadata inventory: %d spec, %d SDK", count, len(torn.Operations))
 	}
 	if levels[""] != 0 || levels["public"] == 0 || levels["minimal"] == 0 || levels["limited"] == 0 || levels["full"] == 0 {
@@ -132,7 +132,7 @@ func TestOperationMetadataMatchesOfficialContract(t *testing.T) {
 }
 
 func TestVersions(t *testing.T) {
-	if torn.APIVersion != "6.24.1" || torn.SpecVersion != torn.APIVersion || torn.SDKVersion != "1.1.0" {
+	if torn.APIVersion != "6.28.0" || torn.SpecVersion != torn.APIVersion || torn.SDKVersion != "1.2.0" {
 		t.Fatalf("versions %q %q %q", torn.APIVersion, torn.SpecVersion, torn.SDKVersion)
 	}
 }

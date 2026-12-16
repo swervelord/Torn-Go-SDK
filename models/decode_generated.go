@@ -156,6 +156,18 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(CompanyId)
 	case "CompanyIncome":
 		out = new(CompanyIncome)
+	case "CompanyIncomeChart":
+		out = new(CompanyIncomeChart)
+	case "CompanyIncomeChartCategoryEnum":
+		out = new(CompanyIncomeChartCategoryEnum)
+	case "CompanyIncomeChartDay":
+		out = new(CompanyIncomeChartDay)
+	case "CompanyIncomeChartResponse":
+		out = new(CompanyIncomeChartResponse)
+	case "CompanyIncomeChartStock":
+		out = new(CompanyIncomeChartStock)
+	case "CompanyIncomeChartTotals":
+		out = new(CompanyIncomeChartTotals)
 	case "CompanyLookupResponse":
 		out = new(CompanyLookupResponse)
 	case "CompanyNewsCategory":
@@ -370,6 +382,8 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(FactionMembersResponse)
 	case "FactionNewsCategory":
 		out = new(FactionNewsCategory)
+	case "FactionNewsResponse":
+		out = new(FactionNewsResponse)
 	case "FactionOcHistory":
 		out = new(FactionOcHistory)
 	case "FactionOcHistoryActionEnum":
@@ -608,6 +622,8 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(HonorRarityEnum)
 	case "HonorTypeEnum":
 		out = new(HonorTypeEnum)
+	case "ItemBonusId":
+		out = new(ItemBonusId)
 	case "ItemId":
 		out = new(ItemId)
 	case "ItemMarket":
@@ -1034,6 +1050,12 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(TornItemArmorDetails)
 	case "TornItemBaseStats":
 		out = new(TornItemBaseStats)
+	case "TornItemBonus":
+		out = new(TornItemBonus)
+	case "TornItemBonusTypeEnum":
+		out = new(TornItemBonusTypeEnum)
+	case "TornItemBonusesResponse":
+		out = new(TornItemBonusesResponse)
 	case "TornItemCategory":
 		out = new(TornItemCategory)
 	case "TornItemDetails":
@@ -1140,6 +1162,8 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(TornShopliftingStatusTitleEnum)
 	case "TornStock":
 		out = new(TornStock)
+	case "TornStockChartCategoryEnum":
+		out = new(TornStockChartCategoryEnum)
 	case "TornStockDetailed":
 		out = new(TornStockDetailed)
 	case "TornStockDetailedResponse":
@@ -1220,6 +1244,12 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(UserBazaarItemUid)
 	case "UserBazaarResponse":
 		out = new(UserBazaarResponse)
+	case "UserBloodType":
+		out = new(UserBloodType)
+	case "UserBloodTypeBag":
+		out = new(UserBloodTypeBag)
+	case "UserBloodTypeResponse":
+		out = new(UserBloodTypeResponse)
 	case "UserBountiesResponse":
 		out = new(UserBountiesResponse)
 	case "UserCalendar":
@@ -1484,6 +1514,12 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(UserPersonalStatsResponse)
 	case "UserPlaneImageTypeEnum":
 		out = new(UserPlaneImageTypeEnum)
+	case "UserPlayerList":
+		out = new(UserPlayerList)
+	case "UserPlayerListsCategoryEnum":
+		out = new(UserPlayerListsCategoryEnum)
+	case "UserPlayerListsResponse":
+		out = new(UserPlayerListsResponse)
 	case "UserProfileResponse":
 		out = new(UserProfileResponse)
 	case "UserPropertiesResponse":
@@ -1514,6 +1550,10 @@ func DecodeSchema(name string, data []byte) (any, error) {
 		out = new(UserRacingRecordsResponse)
 	case "UserRankEnum":
 		out = new(UserRankEnum)
+	case "UserReferral":
+		out = new(UserReferral)
+	case "UserReferralsResponse":
+		out = new(UserReferralsResponse)
 	case "UserRefillsResponse":
 		out = new(UserRefillsResponse)
 	case "UserRoleEnum":

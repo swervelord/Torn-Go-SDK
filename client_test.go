@@ -871,7 +871,7 @@ func TestAccessLookup(t *testing.T) {
 }
 
 // Typed resource facades take generated options structs; every
-// capability helper (215) is reachable through them.
+// capability helper (220) is reachable through them.
 func TestTypedResourceFacades(t *testing.T) {
 	mock := torntest.NewTransport(torntest.JSON(200, barsBody), torntest.JSON(200, barsBody))
 	c, _ := newMockClient(t, mock, nil)
@@ -891,7 +891,7 @@ func TestTypedResourceFacades(t *testing.T) {
 	if _, err := c.User().Raw(context.Background(), []string{"bars"}, UserOptions{}); err != nil {
 		t.Fatal(err)
 	}
-	// The 215 capability helpers plus two compatibility helpers:
+	// The 220 capability helpers plus two compatibility helpers:
 	// company.detailed and torn.stock.
 	extra := map[string]bool{"CompanyAPI.Detailed": true, "TornAPI.Stock": true}
 	count, extras := 0, 0
@@ -907,7 +907,7 @@ func TestTypedResourceFacades(t *testing.T) {
 			}
 		}
 	}
-	if count != CapabilityHelperCount() || count != 215 || extras != len(extra) {
+	if count != CapabilityHelperCount() || count != 220 || extras != len(extra) {
 		t.Fatalf("facade methods %d (+%d compatibility), capability helpers %d", count, extras, CapabilityHelperCount())
 	}
 }

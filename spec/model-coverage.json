@@ -1,6 +1,6 @@
 {
-  "componentSchemaCount": 786,
-  "operationCount": 250,
+  "componentSchemaCount": 806,
+  "operationCount": 256,
   "operations": [
     {
       "operationId": "getCompanyGeneric",
@@ -32,6 +32,16 @@
       "csv": false,
       "stability": "Stable",
       "accessLevel": "public"
+    },
+    {
+      "operationId": "getMyCompanyIncomeChart",
+      "path": "/company/incomechart",
+      "method": "GET",
+      "params": "GetMyCompanyIncomeChartParams",
+      "response": "GetMyCompanyIncomeChartResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "limited"
     },
     {
       "operationId": "getCompanyLookup",
@@ -1327,6 +1337,16 @@
       "accessLevel": "public"
     },
     {
+      "operationId": "getTornItemBonuses",
+      "path": "/torn/itembonuses",
+      "method": "GET",
+      "params": "GetTornItemBonusesParams",
+      "response": "GetTornItemBonusesResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "public"
+    },
+    {
       "operationId": "getTornItemMods",
       "path": "/torn/itemmods",
       "method": "GET",
@@ -1538,6 +1558,16 @@
       "accessLevel": "public"
     },
     {
+      "operationId": "getTornItemBonusesSpecific",
+      "path": "/torn/{ids}/itembonuses",
+      "method": "GET",
+      "params": "GetTornItemBonusesSpecificParams",
+      "response": "GetTornItemBonusesSpecificResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "public"
+    },
+    {
       "operationId": "getTornItemDetails",
       "path": "/torn/{ids}/itemdetails",
       "method": "GET",
@@ -1722,6 +1752,16 @@
       "stability": "Unstable",
       "accessLevel": "limited",
       "paginated": true
+    },
+    {
+      "operationId": "getMyBloodType",
+      "path": "/user/bloodtype",
+      "method": "GET",
+      "params": "GetMyBloodTypeParams",
+      "response": "GetMyBloodTypeResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "minimal"
     },
     {
       "operationId": "getMyBounties",
@@ -2186,6 +2226,17 @@
       "accessLevel": "public"
     },
     {
+      "operationId": "getMyPlayerLists",
+      "path": "/user/playerlists",
+      "method": "GET",
+      "params": "GetMyPlayerListsParams",
+      "response": "GetMyPlayerListsResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "limited",
+      "paginated": true
+    },
+    {
       "operationId": "getMyProfile",
       "path": "/user/profile",
       "method": "GET",
@@ -2237,6 +2288,17 @@
       "csv": false,
       "stability": "Stable",
       "accessLevel": "minimal"
+    },
+    {
+      "operationId": "getMyReferrals",
+      "path": "/user/referrals",
+      "method": "GET",
+      "params": "GetMyReferralsParams",
+      "response": "GetMyReferralsResponse",
+      "csv": false,
+      "stability": "Unstable",
+      "accessLevel": "minimal",
+      "paginated": true
     },
     {
       "operationId": "getMyRefills",
@@ -2664,6 +2726,12 @@
     "CompanyEmployeesResponseBasic": "models.CompanyEmployeesResponseBasic",
     "CompanyId": "models.CompanyId",
     "CompanyIncome": "models.CompanyIncome",
+    "CompanyIncomeChart": "models.CompanyIncomeChart",
+    "CompanyIncomeChartCategoryEnum": "models.CompanyIncomeChartCategoryEnum",
+    "CompanyIncomeChartDay": "models.CompanyIncomeChartDay",
+    "CompanyIncomeChartResponse": "models.CompanyIncomeChartResponse",
+    "CompanyIncomeChartStock": "models.CompanyIncomeChartStock",
+    "CompanyIncomeChartTotals": "models.CompanyIncomeChartTotals",
     "CompanyLookupResponse": "models.CompanyLookupResponse",
     "CompanyNewsCategory": "models.CompanyNewsCategory",
     "CompanyPositionId": "models.CompanyPositionId",
@@ -2771,6 +2839,7 @@
     "FactionMember": "models.FactionMember",
     "FactionMembersResponse": "models.FactionMembersResponse",
     "FactionNewsCategory": "models.FactionNewsCategory",
+    "FactionNewsResponse": "models.FactionNewsResponse",
     "FactionOcHistory": "models.FactionOcHistory",
     "FactionOcHistoryActionEnum": "models.FactionOcHistoryActionEnum",
     "FactionOcHistoryEntry": "models.FactionOcHistoryEntry",
@@ -2890,6 +2959,7 @@
     "HonorId": "models.HonorId",
     "HonorRarityEnum": "models.HonorRarityEnum",
     "HonorTypeEnum": "models.HonorTypeEnum",
+    "ItemBonusId": "models.ItemBonusId",
     "ItemId": "models.ItemId",
     "ItemMarket": "models.ItemMarket",
     "ItemMarketItem": "models.ItemMarketItem",
@@ -3103,6 +3173,9 @@
     "TornItemArmorCoveragePartEnum": "models.TornItemArmorCoveragePartEnum",
     "TornItemArmorDetails": "models.TornItemArmorDetails",
     "TornItemBaseStats": "models.TornItemBaseStats",
+    "TornItemBonus": "models.TornItemBonus",
+    "TornItemBonusTypeEnum": "models.TornItemBonusTypeEnum",
+    "TornItemBonusesResponse": "models.TornItemBonusesResponse",
     "TornItemCategory": "models.TornItemCategory",
     "TornItemDetails": "models.TornItemDetails",
     "TornItemDetailsDeprecated": "models.TornItemDetailsDeprecated",
@@ -3156,6 +3229,7 @@
     "TornShopliftingSecurityStatus": "models.TornShopliftingSecurityStatus",
     "TornShopliftingStatusTitleEnum": "models.TornShopliftingStatusTitleEnum",
     "TornStock": "models.TornStock",
+    "TornStockChartCategoryEnum": "models.TornStockChartCategoryEnum",
     "TornStockDetailed": "models.TornStockDetailed",
     "TornStockDetailedResponse": "models.TornStockDetailedResponse",
     "TornStockHistory": "models.TornStockHistory",
@@ -3196,6 +3270,9 @@
     "UserBazaarItem": "models.UserBazaarItem",
     "UserBazaarItemUid": "models.UserBazaarItemUid",
     "UserBazaarResponse": "models.UserBazaarResponse",
+    "UserBloodType": "models.UserBloodType",
+    "UserBloodTypeBag": "models.UserBloodTypeBag",
+    "UserBloodTypeResponse": "models.UserBloodTypeResponse",
     "UserBountiesResponse": "models.UserBountiesResponse",
     "UserCalendar": "models.UserCalendar",
     "UserCalendarResponse": "models.UserCalendarResponse",
@@ -3328,6 +3405,9 @@
     "UserPersonalStatsPopular": "models.UserPersonalStatsPopular",
     "UserPersonalStatsResponse": "models.UserPersonalStatsResponse",
     "UserPlaneImageTypeEnum": "models.UserPlaneImageTypeEnum",
+    "UserPlayerList": "models.UserPlayerList",
+    "UserPlayerListsCategoryEnum": "models.UserPlayerListsCategoryEnum",
+    "UserPlayerListsResponse": "models.UserPlayerListsResponse",
     "UserProfileResponse": "models.UserProfileResponse",
     "UserPropertiesResponse": "models.UserPropertiesResponse",
     "UserPropertyBasicDetails": "models.UserPropertyBasicDetails",
@@ -3343,6 +3423,8 @@
     "UserRacesResponse": "models.UserRacesResponse",
     "UserRacingRecordsResponse": "models.UserRacingRecordsResponse",
     "UserRankEnum": "models.UserRankEnum",
+    "UserReferral": "models.UserReferral",
+    "UserReferralsResponse": "models.UserReferralsResponse",
     "UserRefillsResponse": "models.UserRefillsResponse",
     "UserRoleEnum": "models.UserRoleEnum",
     "UserRpsStatus": "models.UserRpsStatus",
@@ -3378,5 +3460,5 @@
     "UserWorkStatsResponse": "models.UserWorkStatsResponse",
     "WeaponBonusEnum": "models.WeaponBonusEnum"
   },
-  "version": "6.24.1"
+  "version": "6.28.0"
 }

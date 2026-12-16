@@ -40,7 +40,7 @@ type GetCompanyGenericParams struct {
 func (v GetCompanyGenericParams) String() string { return paramsString("GetCompanyGenericParams", v) }
 
 var getCompanyGenericParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/CompanyNewsCategory\"}]},\"comment\":{\"type\":\"string\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/CompanyId\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/CompanySelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/CompanySelectionName\"},\"type\":\"array\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/CompanyNewsCategory\"},{\"$ref\":\"#/components/schemas/CompanyIncomeChartCategoryEnum\"}]},\"comment\":{\"type\":\"string\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/CompanyId\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/CompanySelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/CompanySelectionName\"},\"type\":\"array\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetCompanyGenericResponse is the decoded 200 response of getCompanyGeneric.
@@ -158,6 +158,52 @@ func (c *Client) GetMyCompanyEmployees(ctx context.Context, params GetMyCompanyE
 		return out, report, err
 	}
 	err = c.decodeResponse("getMyCompanyEmployees", "CompanyEmployeesResponse", raw, &out, options)
+	return out, report, err
+}
+
+// GetMyCompanyIncomeChartParams contains documented parameters for GET /company/incomechart.
+type GetMyCompanyIncomeChartParams struct {
+	// Cat is the query parameter "cat".
+	Cat *models.CompanyIncomeChartCategoryEnum `json:"cat,omitempty"`
+	// Sort is the query parameter "sort".
+	Sort *models.GetMyCompanyIncomeChartParamSort `json:"sort,omitempty"`
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.GetMyCompanyIncomeChartParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v GetMyCompanyIncomeChartParams) String() string {
+	return paramsString("GetMyCompanyIncomeChartParams", v)
+}
+
+var getMyCompanyIncomeChartParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"$ref\":\"#/components/schemas/CompanyIncomeChartCategoryEnum\"},\"comment\":{\"type\":\"string\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+})
+
+// GetMyCompanyIncomeChartResponse is the decoded 200 response of getMyCompanyIncomeChart.
+type GetMyCompanyIncomeChartResponse = models.CompanyIncomeChartResponse
+
+// GetMyCompanyIncomeChart executes operation getMyCompanyIncomeChart (GET /company/incomechart; key access: limited) using its exact documented path.
+func (c *Client) GetMyCompanyIncomeChart(ctx context.Context, params GetMyCompanyIncomeChartParams, opts ...RequestOptions) (GetMyCompanyIncomeChartResponse, ExecutionReport, error) {
+	var out GetMyCompanyIncomeChartResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = getMyCompanyIncomeChartParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("getMyCompanyIncomeChart", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "getMyCompanyIncomeChart", Path: "/company/incomechart", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("getMyCompanyIncomeChart", "CompanyIncomeChartResponse", raw, &out, options)
 	return out, report, err
 }
 
@@ -1564,6 +1610,8 @@ type GetMyFactionNewsParams struct {
 	Cat models.FactionNewsCategory `json:"cat"`
 	// Timestamp is the query parameter "timestamp".
 	Timestamp *models.GetMyFactionNewsParamTimestamp `json:"timestamp,omitempty"`
+	// Nanostamp is the query parameter "nanostamp".
+	Nanostamp *string `json:"nanostamp,omitempty"`
 	// Comment is the query parameter "comment".
 	Comment *string `json:"comment,omitempty"`
 }
@@ -1572,11 +1620,11 @@ type GetMyFactionNewsParams struct {
 func (v GetMyFactionNewsParams) String() string { return paramsString("GetMyFactionNewsParams", v) }
 
 var getMyFactionNewsParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"cat\":{\"$ref\":\"#/components/schemas/FactionNewsCategory\"},\"comment\":{\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"false\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[\"cat\"],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"$ref\":\"#/components/schemas/FactionNewsCategory\"},\"comment\":{\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"nanostamp\":{\"type\":\"string\"},\"sort\":{\"default\":\"DESC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"false\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[\"cat\"],\"type\":\"object\"}")
 })
 
 // GetMyFactionNewsResponse is the decoded 200 response of getMyFactionNews.
-type GetMyFactionNewsResponse = models.NewsResponse
+type GetMyFactionNewsResponse = models.FactionNewsResponse
 
 // GetMyFactionNews executes operation getMyFactionNews (GET /faction/news; key access: minimal) using its exact documented path.
 func (c *Client) GetMyFactionNews(ctx context.Context, params GetMyFactionNewsParams, opts ...RequestOptions) (GetMyFactionNewsResponse, ExecutionReport, error) {
@@ -1596,13 +1644,13 @@ func (c *Client) GetMyFactionNews(ctx context.Context, params GetMyFactionNewsPa
 	if err != nil {
 		return out, report, err
 	}
-	err = c.decodeResponse("getMyFactionNews", "NewsResponse", raw, &out, options)
+	err = c.decodeResponse("getMyFactionNews", "FactionNewsResponse", raw, &out, options)
 	return out, report, err
 }
 
 // GetMyFactionNewsPager pages through getMyFactionNews by following _metadata.links. Params are validated before the first request.
 func (c *Client) GetMyFactionNewsPager(params GetMyFactionNewsParams, opts ...PageOptions) *Pager[GetMyFactionNewsResponse] {
-	p := newOperationPager[GetMyFactionNewsResponse](c, Operation{ID: "getMyFactionNews", Path: "/faction/news", Method: "GET"}, params, "NewsResponse", opts)
+	p := newOperationPager[GetMyFactionNewsResponse](c, Operation{ID: "getMyFactionNews", Path: "/faction/news", Method: "GET"}, params, "FactionNewsResponse", opts)
 	p.err = validatePagerParams("getMyFactionNews", params, getMyFactionNewsParamsSchema())
 	return p
 }
@@ -5551,7 +5599,7 @@ type GetTornGenericParams struct {
 func (v GetTornGenericParams) String() string { return paramsString("GetTornGenericParams", v) }
 
 var getTornGenericParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/TornFactionHofCategory\"},{\"$ref\":\"#/components/schemas/TornHofCategory\"},{\"$ref\":\"#/components/schemas/TornItemCategory\"}]},\"comment\":{\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/LogCategoryId\"},{\"$ref\":\"#/components/schemas/TornCrimeId\"},{\"$ref\":\"#/components/schemas/StockId\"},{\"$ref\":\"#/components/schemas/EliminationTeamId\"},{\"$ref\":\"#/components/schemas/CityShopId\"},{\"$ref\":\"#/components/schemas/ItemUid\"},{\"items\":{\"$ref\":\"#/components/schemas/ItemId\"},\"type\":\"array\"},{\"items\":{\"$ref\":\"#/components/schemas/MedalId\"},\"type\":\"array\"},{\"items\":{\"$ref\":\"#/components/schemas/HonorId\"},\"type\":\"array\"},{\"items\":{\"$ref\":\"#/components/schemas/FactionTerritoryEnum\"},\"type\":\"array\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/TornSelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/TornSelectionName\"},\"type\":\"array\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/TornFactionHofCategory\"},{\"$ref\":\"#/components/schemas/TornHofCategory\"},{\"$ref\":\"#/components/schemas/TornItemCategory\"},{\"$ref\":\"#/components/schemas/TornStockChartCategoryEnum\"}]},\"comment\":{\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/LogCategoryId\"},{\"$ref\":\"#/components/schemas/TornCrimeId\"},{\"$ref\":\"#/components/schemas/StockId\"},{\"$ref\":\"#/components/schemas/EliminationTeamId\"},{\"$ref\":\"#/components/schemas/CityShopId\"},{\"$ref\":\"#/components/schemas/ItemUid\"},{\"items\":{\"$ref\":\"#/components/schemas/ItemId\"},\"type\":\"array\"},{\"items\":{\"$ref\":\"#/components/schemas/MedalId\"},\"type\":\"array\"},{\"items\":{\"$ref\":\"#/components/schemas/HonorId\"},\"type\":\"array\"},{\"items\":{\"$ref\":\"#/components/schemas/FactionTerritoryEnum\"},\"type\":\"array\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/TornSelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/TornSelectionName\"},\"type\":\"array\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetTornGenericResponse is the decoded 200 response of getTornGeneric.
@@ -6383,6 +6431,46 @@ func (c *Client) GetTornItemAmmo(ctx context.Context, params GetTornItemAmmoPara
 		return out, report, err
 	}
 	err = c.decodeResponse("getTornItemAmmo", "TornItemAmmoResponse", raw, &out, options)
+	return out, report, err
+}
+
+// GetTornItemBonusesParams contains documented parameters for GET /torn/itembonuses.
+type GetTornItemBonusesParams struct {
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.GetTornItemBonusesParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v GetTornItemBonusesParams) String() string { return paramsString("GetTornItemBonusesParams", v) }
+
+var getTornItemBonusesParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+})
+
+// GetTornItemBonusesResponse is the decoded 200 response of getTornItemBonuses.
+type GetTornItemBonusesResponse = models.TornItemBonusesResponse
+
+// GetTornItemBonuses executes operation getTornItemBonuses (GET /torn/itembonuses; key access: public) using its exact documented path.
+func (c *Client) GetTornItemBonuses(ctx context.Context, params GetTornItemBonusesParams, opts ...RequestOptions) (GetTornItemBonusesResponse, ExecutionReport, error) {
+	var out GetTornItemBonusesResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = getTornItemBonusesParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("getTornItemBonuses", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "getTornItemBonuses", Path: "/torn/itembonuses", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("getTornItemBonuses", "TornItemBonusesResponse", raw, &out, options)
 	return out, report, err
 }
 
@@ -7262,6 +7350,50 @@ func (c *Client) GetTornHonorsSpecific(ctx context.Context, params GetTornHonors
 	return out, report, err
 }
 
+// GetTornItemBonusesSpecificParams contains documented parameters for GET /torn/{ids}/itembonuses.
+type GetTornItemBonusesSpecificParams struct {
+	// Ids is the path parameter "ids".
+	Ids []models.ItemBonusId `json:"ids" path:"ids"`
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.GetTornItemBonusesSpecificParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v GetTornItemBonusesSpecificParams) String() string {
+	return paramsString("GetTornItemBonusesSpecificParams", v)
+}
+
+var getTornItemBonusesSpecificParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"ids\":{\"items\":{\"$ref\":\"#/components/schemas/ItemBonusId\"},\"type\":\"array\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[\"ids\"],\"type\":\"object\"}")
+})
+
+// GetTornItemBonusesSpecificResponse is the decoded 200 response of getTornItemBonusesSpecific.
+type GetTornItemBonusesSpecificResponse = models.TornItemBonusesResponse
+
+// GetTornItemBonusesSpecific executes operation getTornItemBonusesSpecific (GET /torn/{ids}/itembonuses; key access: public) using its exact documented path.
+func (c *Client) GetTornItemBonusesSpecific(ctx context.Context, params GetTornItemBonusesSpecificParams, opts ...RequestOptions) (GetTornItemBonusesSpecificResponse, ExecutionReport, error) {
+	var out GetTornItemBonusesSpecificResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = getTornItemBonusesSpecificParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("getTornItemBonusesSpecific", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "getTornItemBonusesSpecific", Path: "/torn/{ids}/itembonuses", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("getTornItemBonusesSpecific", "TornItemBonusesResponse", raw, &out, options)
+	return out, report, err
+}
+
 // GetTornItemDetailsParams contains documented parameters for GET /torn/{ids}/itemdetails.
 type GetTornItemDetailsParams struct {
 	// Ids is the path parameter "ids".
@@ -7590,6 +7722,8 @@ func (c *Client) GetTornCityShopSpecific(ctx context.Context, params GetTornCity
 type GetSpecificTornStockParams struct {
 	// StockId is the path parameter "stockId".
 	StockId models.StockId `json:"stockId" path:"stockId"`
+	// Cat is the query parameter "cat".
+	Cat *models.TornStockChartCategoryEnum `json:"cat,omitempty"`
 	// Timestamp is the query parameter "timestamp".
 	Timestamp *models.GetSpecificTornStockParamTimestamp `json:"timestamp,omitempty"`
 	// Comment is the query parameter "comment".
@@ -7602,7 +7736,7 @@ func (v GetSpecificTornStockParams) String() string {
 }
 
 var getSpecificTornStockParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"stockId\":{\"$ref\":\"#/components/schemas/StockId\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[\"stockId\"],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"$ref\":\"#/components/schemas/TornStockChartCategoryEnum\"},\"comment\":{\"type\":\"string\"},\"stockId\":{\"$ref\":\"#/components/schemas/StockId\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[\"stockId\"],\"type\":\"object\"}")
 })
 
 // GetSpecificTornStockResponse is the decoded 200 response of getSpecificTornStock.
@@ -7710,7 +7844,7 @@ type GetUserGenericParams struct {
 func (v GetUserGenericParams) String() string { return paramsString("GetUserGenericParams", v) }
 
 var getUserGenericParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/ReportTypeEnum\"},{\"$ref\":\"#/components/schemas/UserListEnum\"},{\"$ref\":\"#/components/schemas/PersonalStatsCategoryEnum\"},{\"$ref\":\"#/components/schemas/RacingRaceTypeEnum\"},{\"$ref\":\"#/components/schemas/TornInventoryItemType\"},{\"$ref\":\"#/components/schemas/TradeCategoryEnum\"}]},\"comment\":{\"type\":\"string\"},\"filters\":{\"enum\":[\"incoming\",\"outgoing\",\"ownedByUser\",\"ownedBySpouse\"],\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/UserDiscordPathId\"},{\"$ref\":\"#/components/schemas/TornCrimeId\"},{\"$ref\":\"#/components/schemas/TradeId\"},{\"type\":\"string\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/UserSelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/UserSelectionName\"},\"type\":\"array\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"stat\":{\"items\":{\"$ref\":\"#/components/schemas/PersonalStatsStatName\"},\"type\":\"array\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/ReportTypeEnum\"},{\"$ref\":\"#/components/schemas/UserListEnum\"},{\"$ref\":\"#/components/schemas/UserPlayerListsCategoryEnum\"},{\"$ref\":\"#/components/schemas/PersonalStatsCategoryEnum\"},{\"$ref\":\"#/components/schemas/RacingRaceTypeEnum\"},{\"$ref\":\"#/components/schemas/TornInventoryItemType\"},{\"$ref\":\"#/components/schemas/TradeCategoryEnum\"}]},\"comment\":{\"type\":\"string\"},\"filters\":{\"enum\":[\"incoming\",\"outgoing\",\"ownedByUser\",\"ownedBySpouse\"],\"type\":\"string\"},\"from\":{\"format\":\"int32\",\"type\":\"integer\"},\"id\":{\"oneOf\":[{\"$ref\":\"#/components/schemas/UserDiscordPathId\"},{\"$ref\":\"#/components/schemas/TornCrimeId\"},{\"$ref\":\"#/components/schemas/TradeId\"},{\"type\":\"string\"}]},\"legacy\":{\"items\":{\"$ref\":\"#/components/schemas/UserSelectionName\"},\"type\":\"array\"},\"limit\":{\"format\":\"int32\",\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"selections\":{\"items\":{\"$ref\":\"#/components/schemas/UserSelectionName\"},\"type\":\"array\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"stat\":{\"items\":{\"$ref\":\"#/components/schemas/PersonalStatsStatName\"},\"type\":\"array\"},\"striptags\":{\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]},\"to\":{\"format\":\"int32\",\"type\":\"integer\"}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetUserGenericResponse is the decoded 200 response of getUserGeneric.
@@ -8163,6 +8297,46 @@ func (c *Client) GetMyBazaarPager(params GetMyBazaarParams, opts ...PageOptions)
 // GetMyBazaarItems iterates the "bazaar.items" items of every getMyBazaar page. Stop early by breaking out of the loop.
 func (c *Client) GetMyBazaarItems(ctx context.Context, params GetMyBazaarParams, opts ...PageOptions) iter.Seq2[models.UserBazaarItem, error] {
 	return Items(ctx, c.GetMyBazaarPager(params, opts...), func(page GetMyBazaarResponse) []models.UserBazaarItem { return page.Bazaar.Items })
+}
+
+// GetMyBloodTypeParams contains documented parameters for GET /user/bloodtype.
+type GetMyBloodTypeParams struct {
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.GetMyBloodTypeParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v GetMyBloodTypeParams) String() string { return paramsString("GetMyBloodTypeParams", v) }
+
+var getMyBloodTypeParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+})
+
+// GetMyBloodTypeResponse is the decoded 200 response of getMyBloodType.
+type GetMyBloodTypeResponse = models.UserBloodTypeResponse
+
+// GetMyBloodType executes operation getMyBloodType (GET /user/bloodtype; key access: minimal) using its exact documented path.
+func (c *Client) GetMyBloodType(ctx context.Context, params GetMyBloodTypeParams, opts ...RequestOptions) (GetMyBloodTypeResponse, ExecutionReport, error) {
+	var out GetMyBloodTypeResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = getMyBloodTypeParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("getMyBloodType", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "getMyBloodType", Path: "/user/bloodtype", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("getMyBloodType", "UserBloodTypeResponse", raw, &out, options)
+	return out, report, err
 }
 
 // GetMyBountiesParams contains documented parameters for GET /user/bounties.
@@ -10215,6 +10389,68 @@ func (c *Client) GetMyPersonalStats(ctx context.Context, params GetMyPersonalSta
 	return out, report, err
 }
 
+// GetMyPlayerListsParams contains documented parameters for GET /user/playerlists.
+type GetMyPlayerListsParams struct {
+	// Cat is the query parameter "cat".
+	Cat models.UserPlayerListsCategoryEnum `json:"cat"`
+	// Striptags is the query parameter "striptags".
+	Striptags *models.GetMyPlayerListsParamStriptags `json:"striptags,omitempty"`
+	// Limit is the query parameter "limit".
+	Limit *int64 `json:"limit,omitempty"`
+	// Offset is the query parameter "offset".
+	Offset *int64 `json:"offset,omitempty"`
+	// Sort is the query parameter "sort".
+	Sort *models.GetMyPlayerListsParamSort `json:"sort,omitempty"`
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.GetMyPlayerListsParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v GetMyPlayerListsParams) String() string { return paramsString("GetMyPlayerListsParams", v) }
+
+var getMyPlayerListsParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"cat\":{\"$ref\":\"#/components/schemas/UserPlayerListsCategoryEnum\"},\"comment\":{\"type\":\"string\"},\"limit\":{\"default\":50,\"format\":\"int32\",\"maximum\":50,\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"sort\":{\"default\":\"ASC\",\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[\"cat\"],\"type\":\"object\"}")
+})
+
+// GetMyPlayerListsResponse is the decoded 200 response of getMyPlayerLists.
+type GetMyPlayerListsResponse = models.UserPlayerListsResponse
+
+// GetMyPlayerLists executes operation getMyPlayerLists (GET /user/playerlists; key access: limited) using its exact documented path.
+func (c *Client) GetMyPlayerLists(ctx context.Context, params GetMyPlayerListsParams, opts ...RequestOptions) (GetMyPlayerListsResponse, ExecutionReport, error) {
+	var out GetMyPlayerListsResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = getMyPlayerListsParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("getMyPlayerLists", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "getMyPlayerLists", Path: "/user/playerlists", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("getMyPlayerLists", "UserPlayerListsResponse", raw, &out, options)
+	return out, report, err
+}
+
+// GetMyPlayerListsPager pages through getMyPlayerLists by following _metadata.links. Params are validated before the first request.
+func (c *Client) GetMyPlayerListsPager(params GetMyPlayerListsParams, opts ...PageOptions) *Pager[GetMyPlayerListsResponse] {
+	p := newOperationPager[GetMyPlayerListsResponse](c, Operation{ID: "getMyPlayerLists", Path: "/user/playerlists", Method: "GET"}, params, "UserPlayerListsResponse", opts)
+	p.err = validatePagerParams("getMyPlayerLists", params, getMyPlayerListsParamsSchema())
+	return p
+}
+
+// GetMyPlayerListsItems iterates the "playerlists" items of every getMyPlayerLists page. Stop early by breaking out of the loop.
+func (c *Client) GetMyPlayerListsItems(ctx context.Context, params GetMyPlayerListsParams, opts ...PageOptions) iter.Seq2[models.UserPlayerList, error] {
+	return Items(ctx, c.GetMyPlayerListsPager(params, opts...), func(page GetMyPlayerListsResponse) []models.UserPlayerList { return page.Playerlists })
+}
+
 // GetMyProfileParams contains documented parameters for GET /user/profile.
 type GetMyProfileParams struct {
 	// Striptags is the query parameter "striptags".
@@ -10457,6 +10693,64 @@ func (c *Client) GetMyRacingRecords(ctx context.Context, params GetMyRacingRecor
 	}
 	err = c.decodeResponse("getMyRacingRecords", "UserRacingRecordsResponse", raw, &out, options)
 	return out, report, err
+}
+
+// GetMyReferralsParams contains documented parameters for GET /user/referrals.
+type GetMyReferralsParams struct {
+	// Striptags is the query parameter "striptags".
+	Striptags *models.GetMyReferralsParamStriptags `json:"striptags,omitempty"`
+	// Limit is the query parameter "limit".
+	Limit *int64 `json:"limit,omitempty"`
+	// Offset is the query parameter "offset".
+	Offset *int64 `json:"offset,omitempty"`
+	// Timestamp is the query parameter "timestamp".
+	Timestamp *models.GetMyReferralsParamTimestamp `json:"timestamp,omitempty"`
+	// Comment is the query parameter "comment".
+	Comment *string `json:"comment,omitempty"`
+}
+
+// String lists the set parameters.
+func (v GetMyReferralsParams) String() string { return paramsString("GetMyReferralsParams", v) }
+
+var getMyReferralsParamsSchema = sync.OnceValue(func() models.CompiledSchema {
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"limit\":{\"default\":100,\"format\":\"int32\",\"maximum\":100,\"minimum\":1,\"type\":\"integer\"},\"offset\":{\"default\":0,\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"striptags\":{\"default\":\"true\",\"enum\":[\"true\",\"false\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+})
+
+// GetMyReferralsResponse is the decoded 200 response of getMyReferrals.
+type GetMyReferralsResponse = models.UserReferralsResponse
+
+// GetMyReferrals executes operation getMyReferrals (GET /user/referrals; key access: minimal) using its exact documented path.
+func (c *Client) GetMyReferrals(ctx context.Context, params GetMyReferralsParams, opts ...RequestOptions) (GetMyReferralsResponse, ExecutionReport, error) {
+	var out GetMyReferralsResponse
+	options, err := singleOptions(opts)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	encoded, err := json.Marshal(params)
+	if err != nil {
+		return out, ExecutionReport{}, err
+	}
+	if err = getMyReferralsParamsSchema().ValidateParams(encoded); err != nil {
+		return out, ExecutionReport{}, paramsError("getMyReferrals", err)
+	}
+	raw, report, err := c.DoOperation(ctx, Operation{ID: "getMyReferrals", Path: "/user/referrals", Method: "GET", CSV: false}, params, options)
+	if err != nil {
+		return out, report, err
+	}
+	err = c.decodeResponse("getMyReferrals", "UserReferralsResponse", raw, &out, options)
+	return out, report, err
+}
+
+// GetMyReferralsPager pages through getMyReferrals by following _metadata.links. Params are validated before the first request.
+func (c *Client) GetMyReferralsPager(params GetMyReferralsParams, opts ...PageOptions) *Pager[GetMyReferralsResponse] {
+	p := newOperationPager[GetMyReferralsResponse](c, Operation{ID: "getMyReferrals", Path: "/user/referrals", Method: "GET"}, params, "UserReferralsResponse", opts)
+	p.err = validatePagerParams("getMyReferrals", params, getMyReferralsParamsSchema())
+	return p
+}
+
+// GetMyReferralsItems iterates the "referrals" items of every getMyReferrals page. Stop early by breaking out of the loop.
+func (c *Client) GetMyReferralsItems(ctx context.Context, params GetMyReferralsParams, opts ...PageOptions) iter.Seq2[models.UserReferral, error] {
+	return Items(ctx, c.GetMyReferralsPager(params, opts...), func(page GetMyReferralsResponse) []models.UserReferral { return page.Referrals })
 }
 
 // GetMyRefillsParams contains documented parameters for GET /user/refills.
@@ -10717,7 +11011,7 @@ type GetUsersSearchParams struct {
 func (v GetUsersSearchParams) String() string { return paramsString("GetUsersSearchParams", v) }
 
 var getUsersSearchParamsSchema = sync.OnceValue(func() models.CompiledSchema {
-	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"cursor\":{\"type\":\"string\"},\"filters\":{\"items\":{\"oneOf\":[{\"enum\":[\"married\",\"notMarried\",\"traveling\",\"notTraveling\",\"inFaction\",\"notInFaction\",\"inCompany\",\"notInCompany\",\"inHospital\",\"notInHospital\",\"inJail\",\"notInJail\",\"inFederalJail\",\"notInFederalJail\",\"male\",\"female\",\"enby\",\"lastActionNow\",\"lastActionRecent\",\"lastActionHourAgo\",\"lastActionDayAgo\",\"lastActionWeekAgo\",\"lastActionMonthAgo\",\"lastActionYearAgo\"],\"type\":\"string\"},{\"pattern\":\"^(level|daysOld|offences):(=|!=|\\u003c|\\u003c=|\\u003e=|\\u003e|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\\\d+$\",\"type\":\"string\"},{\"pattern\":\"^factions:\\\\d+(;\\\\d+)*$\",\"type\":\"string\"}]},\"type\":\"array\"},\"name\":{\"type\":\"string\"},\"offset\":{\"default\":0,\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
+	return models.CompileSchema("{\"properties\":{\"comment\":{\"type\":\"string\"},\"cursor\":{\"type\":\"string\"},\"filters\":{\"items\":{\"oneOf\":[{\"enum\":[\"married\",\"notMarried\",\"traveling\",\"notTraveling\",\"inFaction\",\"notInFaction\",\"inCompany\",\"notInCompany\",\"inHospital\",\"notInHospital\",\"inJail\",\"notInJail\",\"inFederalJail\",\"notInFederalJail\",\"isOkay\",\"notIsOkay\",\"male\",\"female\",\"enby\",\"lastActionNow\",\"lastActionRecent\",\"lastActionHourAgo\",\"lastActionDayAgo\",\"lastActionWeekAgo\",\"lastActionMonthAgo\",\"lastActionYearAgo\"],\"type\":\"string\"},{\"pattern\":\"^(level|daysOld|offences):(=|!=|\\u003c|\\u003c=|\\u003e=|\\u003e|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\\\d+$\",\"type\":\"string\"},{\"pattern\":\"^factions:\\\\d+(;\\\\d+)*$\",\"type\":\"string\"}]},\"type\":\"array\"},\"name\":{\"type\":\"string\"},\"offset\":{\"default\":0,\"format\":\"int32\",\"minimum\":0,\"type\":\"integer\"},\"sort\":{\"enum\":[\"DESC\",\"ASC\"],\"type\":\"string\"},\"timestamp\":{\"oneOf\":[{\"format\":\"int32\",\"type\":\"integer\"},{\"type\":\"string\"}]}},\"required\":[],\"type\":\"object\"}")
 })
 
 // GetUsersSearchResponse is the decoded 200 response of getUsersSearch.
@@ -12088,6 +12382,7 @@ var Operations = []Operation{
 	{ID: "getCompanyGeneric", Path: "/company", Method: "GET", CSV: false},
 	{ID: "getMyCompanyApplications", Path: "/company/applications", Method: "GET", CSV: false},
 	{ID: "getMyCompanyEmployees", Path: "/company/employees", Method: "GET", CSV: false},
+	{ID: "getMyCompanyIncomeChart", Path: "/company/incomechart", Method: "GET", CSV: false},
 	{ID: "getCompanyLookup", Path: "/company/lookup", Method: "GET", CSV: false},
 	{ID: "getMyCompanyNews", Path: "/company/news", Method: "GET", CSV: false},
 	{ID: "getMyCompanyProfile", Path: "/company/profile", Method: "GET", CSV: false},
@@ -12212,6 +12507,7 @@ var Operations = []Operation{
 	{ID: "getTornHoF", Path: "/torn/hof", Method: "GET", CSV: false},
 	{ID: "getTornHonors", Path: "/torn/honors", Method: "GET", CSV: false},
 	{ID: "getTornItemAmmo", Path: "/torn/itemammo", Method: "GET", CSV: false},
+	{ID: "getTornItemBonuses", Path: "/torn/itembonuses", Method: "GET", CSV: false},
 	{ID: "getTornItemMods", Path: "/torn/itemmods", Method: "GET", CSV: false},
 	{ID: "getTornItems", Path: "/torn/items", Method: "GET", CSV: false},
 	{ID: "getTornLogCategories", Path: "/torn/logcategories", Method: "GET", CSV: false},
@@ -12233,6 +12529,7 @@ var Operations = []Operation{
 	{ID: "getTornTimestamp", Path: "/torn/timestamp", Method: "GET", CSV: false},
 	{ID: "getTornSubcrimes", Path: "/torn/{crimeId}/subcrimes", Method: "GET", CSV: false},
 	{ID: "getTornHonorsSpecific", Path: "/torn/{ids}/honors", Method: "GET", CSV: false},
+	{ID: "getTornItemBonusesSpecific", Path: "/torn/{ids}/itembonuses", Method: "GET", CSV: false},
 	{ID: "getTornItemDetails", Path: "/torn/{ids}/itemdetails", Method: "GET", CSV: false},
 	{ID: "getTornItemsSpecific", Path: "/torn/{ids}/items", Method: "GET", CSV: false},
 	{ID: "getTornItemStats", Path: "/torn/{ids}/itemstats", Method: "GET", CSV: false},
@@ -12251,6 +12548,7 @@ var Operations = []Operation{
 	{ID: "getMyBasicInformation", Path: "/user/basic", Method: "GET", CSV: false},
 	{ID: "getMyBattlestats", Path: "/user/battlestats", Method: "GET", CSV: false},
 	{ID: "getMyBazaar", Path: "/user/bazaar", Method: "GET", CSV: false},
+	{ID: "getMyBloodType", Path: "/user/bloodtype", Method: "GET", CSV: false},
 	{ID: "getMyBounties", Path: "/user/bounties", Method: "GET", CSV: false},
 	{ID: "getMyCalendarTime", Path: "/user/calendar", Method: "GET", CSV: false},
 	{ID: "getMyCasinoStreak", Path: "/user/casino", Method: "GET", CSV: false},
@@ -12296,11 +12594,13 @@ var Operations = []Operation{
 	{ID: "getMyAvailableOrganizedCrimes", Path: "/user/organizedcrimes", Method: "GET", CSV: false},
 	{ID: "getMyPerks", Path: "/user/perks", Method: "GET", CSV: false},
 	{ID: "getMyPersonalStats", Path: "/user/personalstats", Method: "GET", CSV: false},
+	{ID: "getMyPlayerLists", Path: "/user/playerlists", Method: "GET", CSV: false},
 	{ID: "getMyProfile", Path: "/user/profile", Method: "GET", CSV: false},
 	{ID: "getMyProperties", Path: "/user/properties", Method: "GET", CSV: false},
 	{ID: "getMyProperty", Path: "/user/property", Method: "GET", CSV: false},
 	{ID: "getMyRaces", Path: "/user/races", Method: "GET", CSV: false},
 	{ID: "getMyRacingRecords", Path: "/user/racingrecords", Method: "GET", CSV: false},
+	{ID: "getMyReferrals", Path: "/user/referrals", Method: "GET", CSV: false},
 	{ID: "getMyRefills", Path: "/user/refills", Method: "GET", CSV: false},
 	{ID: "getMyReports", Path: "/user/reports", Method: "GET", CSV: false},
 	{ID: "getMyRevives", Path: "/user/revives", Method: "GET", CSV: false},
@@ -12400,8 +12700,10 @@ var operationListFields = map[string]string{
 	"getMyContactsList":             "list",
 	"getMyLogs":                     "log",
 	"getMyMessages":                 "messages",
+	"getMyPlayerLists":              "playerlists",
 	"getMyProperties":               "properties",
 	"getMyRaces":                    "races",
+	"getMyReferrals":                "referrals",
 	"getMyReports":                  "reports",
 	"getMyRevives":                  "revives",
 	"getMyRevivesSimplified":        "revives",
@@ -12416,6 +12718,7 @@ var operationMetadata = map[string]OperationMetadata{
 	"getCompanyGeneric":                 {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "GetCompanyGenericResponseBody", Path: "/company"},
 	"getMyCompanyApplications":          {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: false, ResponseSchema: "CompanyApplicationsResponse", Path: "/company/applications"},
 	"getMyCompanyEmployees":             {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "CompanyEmployeesResponse", Path: "/company/employees"},
+	"getMyCompanyIncomeChart":           {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: false, ResponseSchema: "CompanyIncomeChartResponse", Path: "/company/incomechart"},
 	"getCompanyLookup":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "CompanyLookupResponse", Path: "/company/lookup"},
 	"getMyCompanyNews":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: true, ResponseSchema: "NewsResponse", Path: "/company/news"},
 	"getMyCompanyProfile":               {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "CompanyProfileResponseMixed", Path: "/company/profile"},
@@ -12444,7 +12747,7 @@ var operationMetadata = map[string]OperationMetadata{
 	"getMyFactionInventory":             {Stability: "Stable", CacheTTLSeconds: 300, AccessLevel: "limited", Paginated: true, ResponseSchema: "FactionInventoryResponse", Path: "/faction/inventory"},
 	"getFactionLookup":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "FactionLookupResponse", Path: "/faction/lookup"},
 	"getMyFactionMembers":               {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "FactionMembersResponse", Path: "/faction/members"},
-	"getMyFactionNews":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: true, ResponseSchema: "NewsResponse", Path: "/faction/news"},
+	"getMyFactionNews":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: true, ResponseSchema: "FactionNewsResponse", Path: "/faction/news"},
 	"getMyFactionPositions":             {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "FactionPositionsResponse", Path: "/faction/positions"},
 	"getFactionRackets":                 {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "FactionRacketsResponse", Path: "/faction/rackets"},
 	"getMyFactionRaidsHistory":          {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "FactionRaidsResponse", Path: "/faction/raids"},
@@ -12540,6 +12843,7 @@ var operationMetadata = map[string]OperationMetadata{
 	"getTornHoF":                        {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: true, ResponseSchema: "TornHofResponse", Path: "/torn/hof"},
 	"getTornHonors":                     {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornHonorsResponse", Path: "/torn/honors"},
 	"getTornItemAmmo":                   {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemAmmoResponse", Path: "/torn/itemammo"},
+	"getTornItemBonuses":                {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemBonusesResponse", Path: "/torn/itembonuses"},
 	"getTornItemMods":                   {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemModsResponse", Path: "/torn/itemmods"},
 	"getTornItems":                      {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemsResponse", Path: "/torn/items"},
 	"getTornLogCategories":              {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornLogCategoriesResponse", Path: "/torn/logcategories"},
@@ -12561,6 +12865,7 @@ var operationMetadata = map[string]OperationMetadata{
 	"getTornTimestamp":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TimestampResponse", Path: "/torn/timestamp"},
 	"getTornSubcrimes":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornSubcrimesResponse", Path: "/torn/{crimeId}/subcrimes"},
 	"getTornHonorsSpecific":             {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornHonorsResponse", Path: "/torn/{ids}/honors"},
+	"getTornItemBonusesSpecific":        {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemBonusesResponse", Path: "/torn/{ids}/itembonuses"},
 	"getTornItemDetails":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemDetailsResponse", Path: "/torn/{ids}/itemdetails"},
 	"getTornItemsSpecific":              {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemsResponse", Path: "/torn/{ids}/items"},
 	"getTornItemStats":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "TornItemStatsResponse", Path: "/torn/{ids}/itemstats"},
@@ -12579,6 +12884,7 @@ var operationMetadata = map[string]OperationMetadata{
 	"getMyBasicInformation":             {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "UserBasicResponse", Path: "/user/basic"},
 	"getMyBattlestats":                  {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: false, ResponseSchema: "UserBattleStatsResponse", Path: "/user/battlestats"},
 	"getMyBazaar":                       {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: true, ResponseSchema: "UserBazaarResponse", Path: "/user/bazaar"},
+	"getMyBloodType":                    {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "UserBloodTypeResponse", Path: "/user/bloodtype"},
 	"getMyBounties":                     {Stability: "Stable", CacheTTLSeconds: 300, AccessLevel: "public", Paginated: false, ResponseSchema: "UserBountiesResponse", Path: "/user/bounties"},
 	"getMyCalendarTime":                 {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "UserCalendarResponse", Path: "/user/calendar"},
 	"getMyCasinoStreak":                 {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: false, ResponseSchema: "UserCasinoResponse", Path: "/user/casino"},
@@ -12624,11 +12930,13 @@ var operationMetadata = map[string]OperationMetadata{
 	"getMyAvailableOrganizedCrimes":     {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "UserOrganizedCrimesResponse", Path: "/user/organizedcrimes"},
 	"getMyPerks":                        {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "UserPerksResponse", Path: "/user/perks"},
 	"getMyPersonalStats":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "UserPersonalStatsResponse", Path: "/user/personalstats"},
+	"getMyPlayerLists":                  {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: true, ResponseSchema: "UserPlayerListsResponse", Path: "/user/playerlists"},
 	"getMyProfile":                      {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "UserProfileResponse", Path: "/user/profile"},
 	"getMyProperties":                   {Stability: "Stable", CacheTTLSeconds: 3600, AccessLevel: "public", Paginated: true, ResponseSchema: "UserPropertiesResponse", Path: "/user/properties"},
 	"getMyProperty":                     {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "public", Paginated: false, ResponseSchema: "UserPropertyResponse", Path: "/user/property"},
 	"getMyRaces":                        {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: true, ResponseSchema: "UserRacesResponse", Path: "/user/races"},
 	"getMyRacingRecords":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "UserRacingRecordsResponse", Path: "/user/racingrecords"},
+	"getMyReferrals":                    {Stability: "Unstable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: true, ResponseSchema: "UserReferralsResponse", Path: "/user/referrals"},
 	"getMyRefills":                      {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: false, ResponseSchema: "UserRefillsResponse", Path: "/user/refills"},
 	"getMyReports":                      {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: true, ResponseSchema: "ReportsResponse", Path: "/user/reports"},
 	"getMyRevives":                      {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "minimal", Paginated: true, ResponseSchema: "RevivesResponse", Path: "/user/revives"},
@@ -12665,8 +12973,8 @@ var operationMetadata = map[string]OperationMetadata{
 	"getMyDetailedTrade":                {Stability: "Stable", CacheTTLSeconds: 0, AccessLevel: "limited", Paginated: false, ResponseSchema: "UserTradeResponse", Path: "/user/{tradeId}/trade"},
 }
 
-// SpecSHA256 is the SHA-256 of the pinned OpenAPI document spec/openapi-6.24.1.json.
-const SpecSHA256 = "52bf2ba3d46a1dc569e2f5779fc31f1b719cd5d88f1ef980476eff79606623f8"
+// SpecSHA256 is the SHA-256 of the pinned OpenAPI document spec/openapi-6.28.0.json.
+const SpecSHA256 = "10e10a56753a0ebc6472d6c145be1dca5b419100f28ab125b26bf851a13827a3"
 
 // DefaultCacheTTLSeconds is the response lifetime the pinned specification documents for every
 // response (info.description); it is the default Config.CacheTTL for operations without
@@ -12686,6 +12994,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 	},
 	"getMyCompanyEmployees": func(raw []byte) (any, error) {
 		var out GetMyCompanyEmployeesResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
+	"getMyCompanyIncomeChart": func(raw []byte) (any, error) {
+		var out GetMyCompanyIncomeChartResponse
 		err := decodeModel(raw, &out)
 		return &out, err
 	},
@@ -13309,6 +13622,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 		err := decodeModel(raw, &out)
 		return &out, err
 	},
+	"getTornItemBonuses": func(raw []byte) (any, error) {
+		var out GetTornItemBonusesResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
 	"getTornItemMods": func(raw []byte) (any, error) {
 		var out GetTornItemModsResponse
 		err := decodeModel(raw, &out)
@@ -13414,6 +13732,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 		err := decodeModel(raw, &out)
 		return &out, err
 	},
+	"getTornItemBonusesSpecific": func(raw []byte) (any, error) {
+		var out GetTornItemBonusesSpecificResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
 	"getTornItemDetails": func(raw []byte) (any, error) {
 		var out GetTornItemDetailsResponse
 		err := decodeModel(raw, &out)
@@ -13501,6 +13824,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 	},
 	"getMyBazaar": func(raw []byte) (any, error) {
 		var out GetMyBazaarResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
+	"getMyBloodType": func(raw []byte) (any, error) {
+		var out GetMyBloodTypeResponse
 		err := decodeModel(raw, &out)
 		return &out, err
 	},
@@ -13729,6 +14057,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 		err := decodeModel(raw, &out)
 		return &out, err
 	},
+	"getMyPlayerLists": func(raw []byte) (any, error) {
+		var out GetMyPlayerListsResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
 	"getMyProfile": func(raw []byte) (any, error) {
 		var out GetMyProfileResponse
 		err := decodeModel(raw, &out)
@@ -13751,6 +14084,11 @@ var operationDecoders = map[string]func([]byte) (any, error){
 	},
 	"getMyRacingRecords": func(raw []byte) (any, error) {
 		var out GetMyRacingRecordsResponse
+		err := decodeModel(raw, &out)
+		return &out, err
+	},
+	"getMyReferrals": func(raw []byte) (any, error) {
+		var out GetMyReferralsResponse
 		err := decodeModel(raw, &out)
 		return &out, err
 	},

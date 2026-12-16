@@ -14,7 +14,7 @@ func TestEveryConcreteComponentDecodesAndRoundTrips(t *testing.T) {
 		version  string
 		decode   func(string, []byte) (any, error)
 		validate func(string, []byte) error
-	}{{"6.24.1", models.DecodeSchema, models.Validate}} {
+	}{{"6.28.0", models.DecodeSchema, models.Validate}} {
 		d := loadContract(t, tc.version)
 		for n, s := range d.Components.Schemas {
 			for variant := 0; variant < 3; variant++ {

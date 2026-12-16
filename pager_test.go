@@ -69,8 +69,8 @@ func TestPagerInventoryAndListFields(t *testing.T) {
 			t.Errorf("%s has no list field", op.ID)
 		}
 	}
-	if paginated != 72 || generic != 7 {
-		t.Fatalf("paginated %d (generic %d), want 72 (7)", paginated, generic)
+	if paginated != 74 || generic != 7 {
+		t.Fatalf("paginated %d (generic %d), want 74 (7)", paginated, generic)
 	}
 	for id, want := range map[string]string{"getTornAttackLog": "attacklog.log", "getMarketItemMarketItem": "itemmarket.listings", "getMarketProperties": "properties.listings", "getMarketPropertiesRental": "rentals.listings", "getWarfare": "warfare", "getMyAttacks": "attacks", "getMyBazaar": "bazaar.items"} {
 		if got, _ := torn.ListField(id); got != want {
@@ -80,7 +80,7 @@ func TestPagerInventoryAndListFields(t *testing.T) {
 }
 
 func TestNestedItemIteratorsAndBackward(t *testing.T) {
-	doc := loadContract(t, "6.24.1")
+	doc := loadContract(t, "6.28.0")
 	sample := func(schema string) map[string]any {
 		return contractSample(doc.Components.Schemas[schema], doc.Components.Schemas, 1, 0).(map[string]any)
 	}

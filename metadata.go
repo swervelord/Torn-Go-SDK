@@ -2,11 +2,11 @@ package torn
 
 const (
 	// APIVersion is the pinned official contract used to generate this SDK.
-	APIVersion = "6.24.1"
+	APIVersion = "6.28.0"
 	// SpecVersion is the OpenAPI version of the pinned contract.
 	SpecVersion = APIVersion
 	// SDKVersion is this module's release version.
-	SDKVersion = "1.1.0"
+	SDKVersion = "1.2.0"
 	// UserInventoryCacheTTLSeconds is Torn's per-category server cache lifetime.
 	UserInventoryCacheTTLSeconds = 900
 	// FactionInventoryCacheTTLSeconds is Torn's server cache lifetime for all armory items.

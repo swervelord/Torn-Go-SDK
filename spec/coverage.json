@@ -614,6 +614,27 @@
     },
     {
       "csv": false,
+      "public_api": "(*torn.Client).RawCompanyIncomechart",
+      "resource": "company",
+      "returns": [
+        "ExecutionResult",
+        "error"
+      ],
+      "selection": "incomechart"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).CompanyIncomechart",
+      "resource": "company",
+      "returns": [
+        "models.CompanyIncomeChartResponse",
+        "ExecutionReport",
+        "error"
+      ],
+      "selection": "incomechart"
+    },
+    {
+      "csv": false,
       "public_api": "(*torn.Client).RawCompanyLookup",
       "resource": "company",
       "returns": [
@@ -1268,7 +1289,7 @@
       "public_api": "(*torn.Client).FactionNews",
       "resource": "faction",
       "returns": [
-        "models.NewsResponse",
+        "models.FactionNewsResponse",
         "ExecutionReport",
         "error"
       ],
@@ -2925,6 +2946,27 @@
     },
     {
       "csv": false,
+      "public_api": "(*torn.Client).RawTornItembonuses",
+      "resource": "torn",
+      "returns": [
+        "ExecutionResult",
+        "error"
+      ],
+      "selection": "itembonuses"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).TornItembonuses",
+      "resource": "torn",
+      "returns": [
+        "models.TornItemBonusesResponse",
+        "ExecutionReport",
+        "error"
+      ],
+      "selection": "itembonuses"
+    },
+    {
+      "csv": false,
       "public_api": "(*torn.Client).RawTornItemdetails",
       "resource": "torn",
       "returns": [
@@ -3594,6 +3636,27 @@
         "error"
       ],
       "selection": "bazaar"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).RawUserBloodtype",
+      "resource": "user",
+      "returns": [
+        "ExecutionResult",
+        "error"
+      ],
+      "selection": "bloodtype"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).UserBloodtype",
+      "resource": "user",
+      "returns": [
+        "models.UserBloodTypeResponse",
+        "ExecutionReport",
+        "error"
+      ],
+      "selection": "bloodtype"
     },
     {
       "csv": false,
@@ -4563,6 +4626,27 @@
     },
     {
       "csv": false,
+      "public_api": "(*torn.Client).RawUserPlayerlists",
+      "resource": "user",
+      "returns": [
+        "ExecutionResult",
+        "error"
+      ],
+      "selection": "playerlists"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).UserPlayerlists",
+      "resource": "user",
+      "returns": [
+        "models.UserPlayerListsResponse",
+        "ExecutionReport",
+        "error"
+      ],
+      "selection": "playerlists"
+    },
+    {
+      "csv": false,
       "public_api": "(*torn.Client).RawUserProfile",
       "resource": "user",
       "returns": [
@@ -4665,6 +4749,27 @@
         "error"
       ],
       "selection": "racingrecords"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).RawUserReferrals",
+      "resource": "user",
+      "returns": [
+        "ExecutionResult",
+        "error"
+      ],
+      "selection": "referrals"
+    },
+    {
+      "csv": false,
+      "public_api": "(*torn.Client).UserReferrals",
+      "resource": "user",
+      "returns": [
+        "models.UserReferralsResponse",
+        "ExecutionReport",
+        "error"
+      ],
+      "selection": "referrals"
     },
     {
       "csv": false,
@@ -5199,6 +5304,14 @@
       ]
     },
     {
+      "public_api": "(*torn.Client).Incomechart",
+      "returns": [
+        "models.CompanyIncomeChartResponse",
+        "ExecutionReport",
+        "error"
+      ]
+    },
+    {
       "public_api": "(*torn.Client).Lookup",
       "returns": [
         "models.CompanyLookupResponse",
@@ -5468,7 +5581,7 @@
     {
       "public_api": "(*torn.Client).News",
       "returns": [
-        "models.NewsResponse",
+        "models.FactionNewsResponse",
         "ExecutionReport",
         "error"
       ]
@@ -6228,6 +6341,14 @@
       ]
     },
     {
+      "public_api": "(*torn.Client).Itembonuses",
+      "returns": [
+        "models.TornItemBonusesResponse",
+        "ExecutionReport",
+        "error"
+      ]
+    },
+    {
       "public_api": "(*torn.Client).Itemdetails",
       "returns": [
         "models.TornItemDetailsResponse",
@@ -6498,6 +6619,14 @@
       "public_api": "(*torn.Client).Bazaar",
       "returns": [
         "models.UserBazaarResponse",
+        "ExecutionReport",
+        "error"
+      ]
+    },
+    {
+      "public_api": "(*torn.Client).Bloodtype",
+      "returns": [
+        "models.UserBloodTypeResponse",
         "ExecutionReport",
         "error"
       ]
@@ -6871,6 +7000,14 @@
       ]
     },
     {
+      "public_api": "(*torn.Client).Playerlists",
+      "returns": [
+        "models.UserPlayerListsResponse",
+        "ExecutionReport",
+        "error"
+      ]
+    },
+    {
       "public_api": "(*torn.Client).Profile",
       "returns": [
         "models.UserProfileResponse",
@@ -6906,6 +7043,14 @@
       "public_api": "(*torn.Client).Racingrecords",
       "returns": [
         "models.UserRacingRecordsResponse",
+        "ExecutionReport",
+        "error"
+      ]
+    },
+    {
+      "public_api": "(*torn.Client).Referrals",
+      "returns": [
+        "models.UserReferralsResponse",
         "ExecutionReport",
         "error"
       ]
@@ -7070,8 +7215,8 @@
     }
   ],
   "current": {
-    "componentSchemaCount": 786,
-    "operationCount": 250,
+    "componentSchemaCount": 806,
+    "operationCount": 256,
     "operations": [
       {
         "accessLevel": "public",
@@ -7106,6 +7251,17 @@
         "public_api": "(*torn.Client).GetMyCompanyEmployees",
         "response": "GetMyCompanyEmployeesResponse",
         "stability": "Stable"
+      },
+      {
+        "accessLevel": "limited",
+        "csv": false,
+        "method": "GET",
+        "operationId": "getMyCompanyIncomeChart",
+        "params": "GetMyCompanyIncomeChartParams",
+        "path": "/company/incomechart",
+        "public_api": "(*torn.Client).GetMyCompanyIncomeChart",
+        "response": "GetMyCompanyIncomeChartResponse",
+        "stability": "Unstable"
       },
       {
         "accessLevel": "public",
@@ -8528,6 +8684,17 @@
         "accessLevel": "public",
         "csv": false,
         "method": "GET",
+        "operationId": "getTornItemBonuses",
+        "params": "GetTornItemBonusesParams",
+        "path": "/torn/itembonuses",
+        "public_api": "(*torn.Client).GetTornItemBonuses",
+        "response": "GetTornItemBonusesResponse",
+        "stability": "Unstable"
+      },
+      {
+        "accessLevel": "public",
+        "csv": false,
+        "method": "GET",
         "operationId": "getTornItemMods",
         "params": "GetTornItemModsParams",
         "path": "/torn/itemmods",
@@ -8760,6 +8927,17 @@
         "accessLevel": "public",
         "csv": false,
         "method": "GET",
+        "operationId": "getTornItemBonusesSpecific",
+        "params": "GetTornItemBonusesSpecificParams",
+        "path": "/torn/{ids}/itembonuses",
+        "public_api": "(*torn.Client).GetTornItemBonusesSpecific",
+        "response": "GetTornItemBonusesSpecificResponse",
+        "stability": "Unstable"
+      },
+      {
+        "accessLevel": "public",
+        "csv": false,
+        "method": "GET",
         "operationId": "getTornItemDetails",
         "params": "GetTornItemDetailsParams",
         "path": "/torn/{ids}/itemdetails",
@@ -8958,6 +9136,17 @@
         "path": "/user/bazaar",
         "public_api": "(*torn.Client).GetMyBazaar",
         "response": "GetMyBazaarResponse",
+        "stability": "Unstable"
+      },
+      {
+        "accessLevel": "minimal",
+        "csv": false,
+        "method": "GET",
+        "operationId": "getMyBloodType",
+        "params": "GetMyBloodTypeParams",
+        "path": "/user/bloodtype",
+        "public_api": "(*torn.Client).GetMyBloodType",
+        "response": "GetMyBloodTypeResponse",
         "stability": "Unstable"
       },
       {
@@ -9468,6 +9657,18 @@
         "stability": "Stable"
       },
       {
+        "accessLevel": "limited",
+        "csv": false,
+        "method": "GET",
+        "operationId": "getMyPlayerLists",
+        "paginated": true,
+        "params": "GetMyPlayerListsParams",
+        "path": "/user/playerlists",
+        "public_api": "(*torn.Client).GetMyPlayerLists",
+        "response": "GetMyPlayerListsResponse",
+        "stability": "Unstable"
+      },
+      {
         "accessLevel": "public",
         "csv": false,
         "method": "GET",
@@ -9524,6 +9725,18 @@
         "public_api": "(*torn.Client).GetMyRacingRecords",
         "response": "GetMyRacingRecordsResponse",
         "stability": "Stable"
+      },
+      {
+        "accessLevel": "minimal",
+        "csv": false,
+        "method": "GET",
+        "operationId": "getMyReferrals",
+        "paginated": true,
+        "params": "GetMyReferralsParams",
+        "path": "/user/referrals",
+        "public_api": "(*torn.Client).GetMyReferrals",
+        "response": "GetMyReferralsResponse",
+        "stability": "Unstable"
       },
       {
         "accessLevel": "minimal",
@@ -9985,6 +10198,12 @@
       "CompanyEmployeesResponseBasic": "models.CompanyEmployeesResponseBasic",
       "CompanyId": "models.CompanyId",
       "CompanyIncome": "models.CompanyIncome",
+      "CompanyIncomeChart": "models.CompanyIncomeChart",
+      "CompanyIncomeChartCategoryEnum": "models.CompanyIncomeChartCategoryEnum",
+      "CompanyIncomeChartDay": "models.CompanyIncomeChartDay",
+      "CompanyIncomeChartResponse": "models.CompanyIncomeChartResponse",
+      "CompanyIncomeChartStock": "models.CompanyIncomeChartStock",
+      "CompanyIncomeChartTotals": "models.CompanyIncomeChartTotals",
       "CompanyLookupResponse": "models.CompanyLookupResponse",
       "CompanyNewsCategory": "models.CompanyNewsCategory",
       "CompanyPositionId": "models.CompanyPositionId",
@@ -10092,6 +10311,7 @@
       "FactionMember": "models.FactionMember",
       "FactionMembersResponse": "models.FactionMembersResponse",
       "FactionNewsCategory": "models.FactionNewsCategory",
+      "FactionNewsResponse": "models.FactionNewsResponse",
       "FactionOcHistory": "models.FactionOcHistory",
       "FactionOcHistoryActionEnum": "models.FactionOcHistoryActionEnum",
       "FactionOcHistoryEntry": "models.FactionOcHistoryEntry",
@@ -10211,6 +10431,7 @@
       "HonorId": "models.HonorId",
       "HonorRarityEnum": "models.HonorRarityEnum",
       "HonorTypeEnum": "models.HonorTypeEnum",
+      "ItemBonusId": "models.ItemBonusId",
       "ItemId": "models.ItemId",
       "ItemMarket": "models.ItemMarket",
       "ItemMarketItem": "models.ItemMarketItem",
@@ -10424,6 +10645,9 @@
       "TornItemArmorCoveragePartEnum": "models.TornItemArmorCoveragePartEnum",
       "TornItemArmorDetails": "models.TornItemArmorDetails",
       "TornItemBaseStats": "models.TornItemBaseStats",
+      "TornItemBonus": "models.TornItemBonus",
+      "TornItemBonusTypeEnum": "models.TornItemBonusTypeEnum",
+      "TornItemBonusesResponse": "models.TornItemBonusesResponse",
       "TornItemCategory": "models.TornItemCategory",
       "TornItemDetails": "models.TornItemDetails",
       "TornItemDetailsDeprecated": "models.TornItemDetailsDeprecated",
@@ -10477,6 +10701,7 @@
       "TornShopliftingSecurityStatus": "models.TornShopliftingSecurityStatus",
       "TornShopliftingStatusTitleEnum": "models.TornShopliftingStatusTitleEnum",
       "TornStock": "models.TornStock",
+      "TornStockChartCategoryEnum": "models.TornStockChartCategoryEnum",
       "TornStockDetailed": "models.TornStockDetailed",
       "TornStockDetailedResponse": "models.TornStockDetailedResponse",
       "TornStockHistory": "models.TornStockHistory",
@@ -10517,6 +10742,9 @@
       "UserBazaarItem": "models.UserBazaarItem",
       "UserBazaarItemUid": "models.UserBazaarItemUid",
       "UserBazaarResponse": "models.UserBazaarResponse",
+      "UserBloodType": "models.UserBloodType",
+      "UserBloodTypeBag": "models.UserBloodTypeBag",
+      "UserBloodTypeResponse": "models.UserBloodTypeResponse",
       "UserBountiesResponse": "models.UserBountiesResponse",
       "UserCalendar": "models.UserCalendar",
       "UserCalendarResponse": "models.UserCalendarResponse",
@@ -10649,6 +10877,9 @@
       "UserPersonalStatsPopular": "models.UserPersonalStatsPopular",
       "UserPersonalStatsResponse": "models.UserPersonalStatsResponse",
       "UserPlaneImageTypeEnum": "models.UserPlaneImageTypeEnum",
+      "UserPlayerList": "models.UserPlayerList",
+      "UserPlayerListsCategoryEnum": "models.UserPlayerListsCategoryEnum",
+      "UserPlayerListsResponse": "models.UserPlayerListsResponse",
       "UserProfileResponse": "models.UserProfileResponse",
       "UserPropertiesResponse": "models.UserPropertiesResponse",
       "UserPropertyBasicDetails": "models.UserPropertyBasicDetails",
@@ -10664,6 +10895,8 @@
       "UserRacesResponse": "models.UserRacesResponse",
       "UserRacingRecordsResponse": "models.UserRacingRecordsResponse",
       "UserRankEnum": "models.UserRankEnum",
+      "UserReferral": "models.UserReferral",
+      "UserReferralsResponse": "models.UserReferralsResponse",
       "UserRefillsResponse": "models.UserRefillsResponse",
       "UserRoleEnum": "models.UserRoleEnum",
       "UserRpsStatus": "models.UserRpsStatus",
@@ -10699,7 +10932,7 @@
       "UserWorkStatsResponse": "models.UserWorkStatsResponse",
       "WeaponBonusEnum": "models.WeaponBonusEnum"
     },
-    "version": "6.24.1"
+    "version": "6.28.0"
   },
   "limits": "Inventory coverage is distinct from code branch coverage and all possible live game states. See spec/typing-report.json for unspecified values.",
   "routing": {
@@ -10784,6 +11017,29 @@
         "generic": true,
         "legacy": false,
         "name": "employees",
+        "resource": "company",
+        "standalone": false
+      },
+      {
+        "csv": false,
+        "endpoints": [
+          {
+            "id": "getMyCompanyIncomeChart",
+            "parameters": [
+              "cat",
+              "comment",
+              "key",
+              "sort",
+              "timestamp"
+            ],
+            "path": "/company/incomechart",
+            "required": null,
+            "schema": "CompanyIncomeChartResponse"
+          }
+        ],
+        "generic": true,
+        "legacy": false,
+        "name": "incomechart",
         "resource": "company",
         "standalone": false
       },
@@ -11519,6 +11775,7 @@
               "from",
               "key",
               "limit",
+              "nanostamp",
               "sort",
               "striptags",
               "timestamp",
@@ -11526,7 +11783,7 @@
             ],
             "path": "/faction/news",
             "required": null,
-            "schema": "NewsResponse"
+            "schema": "FactionNewsResponse"
           }
         ],
         "generic": true,
@@ -13468,6 +13725,40 @@
         "csv": false,
         "endpoints": [
           {
+            "id": "getTornItemBonuses",
+            "parameters": [
+              "comment",
+              "key",
+              "timestamp"
+            ],
+            "path": "/torn/itembonuses",
+            "required": null,
+            "schema": "TornItemBonusesResponse"
+          },
+          {
+            "id": "getTornItemBonusesSpecific",
+            "parameters": [
+              "comment",
+              "key",
+              "timestamp"
+            ],
+            "path": "/torn/{ids}/itembonuses",
+            "required": [
+              "ids"
+            ],
+            "schema": "TornItemBonusesResponse"
+          }
+        ],
+        "generic": true,
+        "legacy": false,
+        "name": "itembonuses",
+        "resource": "torn",
+        "standalone": false
+      },
+      {
+        "csv": false,
+        "endpoints": [
+          {
             "id": "getTornItemDetails",
             "parameters": [
               "comment",
@@ -13924,6 +14215,7 @@
           {
             "id": "getSpecificTornStock",
             "parameters": [
+              "cat",
               "comment",
               "key",
               "timestamp"
@@ -14210,6 +14502,27 @@
         "generic": true,
         "legacy": false,
         "name": "bazaar",
+        "resource": "user",
+        "standalone": false
+      },
+      {
+        "csv": false,
+        "endpoints": [
+          {
+            "id": "getMyBloodType",
+            "parameters": [
+              "comment",
+              "key",
+              "timestamp"
+            ],
+            "path": "/user/bloodtype",
+            "required": null,
+            "schema": "UserBloodTypeResponse"
+          }
+        ],
+        "generic": true,
+        "legacy": false,
+        "name": "bloodtype",
         "resource": "user",
         "standalone": false
       },
@@ -15411,6 +15724,32 @@
         "csv": false,
         "endpoints": [
           {
+            "id": "getMyPlayerLists",
+            "parameters": [
+              "cat",
+              "comment",
+              "key",
+              "limit",
+              "offset",
+              "sort",
+              "striptags",
+              "timestamp"
+            ],
+            "path": "/user/playerlists",
+            "required": null,
+            "schema": "UserPlayerListsResponse"
+          }
+        ],
+        "generic": true,
+        "legacy": false,
+        "name": "playerlists",
+        "resource": "user",
+        "standalone": false
+      },
+      {
+        "csv": false,
+        "endpoints": [
+          {
             "id": "getMyProfile",
             "parameters": [
               "comment",
@@ -15561,6 +15900,30 @@
         "generic": true,
         "legacy": false,
         "name": "racingrecords",
+        "resource": "user",
+        "standalone": false
+      },
+      {
+        "csv": false,
+        "endpoints": [
+          {
+            "id": "getMyReferrals",
+            "parameters": [
+              "comment",
+              "key",
+              "limit",
+              "offset",
+              "striptags",
+              "timestamp"
+            ],
+            "path": "/user/referrals",
+            "required": null,
+            "schema": "UserReferralsResponse"
+          }
+        ],
+        "generic": true,
+        "legacy": false,
+        "name": "referrals",
         "resource": "user",
         "standalone": false
       },
@@ -15932,9 +16295,9 @@
         "standalone": false
       }
     ],
-    "capability_helpers": 215,
+    "capability_helpers": 220,
     "derivation": "Selection enums plus exact endpoint path tails; generic support requires response schema membership in generic anyOf. oneOf response bodies use their first (default) branch. Standalone from endpoint description. CSV from content type. Legacy only for enum selections without exact v2 endpoint.",
-    "raw_helpers": 229,
+    "raw_helpers": 234,
     "selection_aliases": [
       {
         "name": "dirtbombs",
@@ -15950,7 +16313,7 @@
       }
     ],
     "source": "https://www.torn.com/swagger/openapi.json",
-    "typed_helpers": 215,
+    "typed_helpers": 220,
     "v1_catalog": [
       {
         "legacy_only": false,
@@ -16874,6 +17237,6 @@
       }
     ],
     "v1_evidence": "Maintained SDK compatibility selection inventory. Current official schema descriptions corroborate legacy-only names and fallback notes; current v2 path/enum membership corroborates migrated names. A complete authenticated v1 specification is unavailable, so catalog membership is a compatibility routing promise, not authoritative validation of every v1 payload schema. Resources without explicit entries never receive automatic v1 fallback.",
-    "version": "6.24.1"
+    "version": "6.28.0"
   }
 }

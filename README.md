@@ -4,13 +4,13 @@ A typed Go client for the [Torn API](https://www.torn.com/api.html): every
 v2 endpoint as a typed method, selection batching, pagination, key rotation
 and rate limiting built in. No third-party dependencies.
 
-Supports **Torn API v2 6.24.1**, plus v1 for selections that only exist
+Supports **Torn API v2 6.28.0**, plus v1 for selections that only exist
 there. API reference: [pkg.go.dev](https://pkg.go.dev/github.com/swervelord/Torn-Go-SDK).
 
 ## Install
 
 ```sh
-go get github.com/swervelord/Torn-Go-SDK@v1.1.0
+go get github.com/swervelord/Torn-Go-SDK@v1.2.0
 ```
 
 Requires Go 1.23 or later.

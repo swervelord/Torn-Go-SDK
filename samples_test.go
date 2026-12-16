@@ -697,7 +697,7 @@ func TestUserLogNanostampPrevLinkPreserved(t *testing.T) {
 
 // Search filters are unions of a known keyword or a free-form expression.
 func TestSearchFilterUnions(t *testing.T) {
-	if len(models.GetUsersSearchParamFiltersItemVariant1Values()) != 24 || len(models.GetFactionSearchParamFiltersItemVariant1Values()) != 4 || len(models.GetCompaniesSearchParamFiltersItemVariant1Values()) != 2 {
+	if len(models.GetUsersSearchParamFiltersItemVariant1Values()) != 26 || len(models.GetFactionSearchParamFiltersItemVariant1Values()) != 4 || len(models.GetCompaniesSearchParamFiltersItemVariant1Values()) != 2 {
 		t.Fatal("filter keyword lists")
 	}
 	company, err := models.NewGetCompaniesSearchParamFiltersItemVariant2("rating:>=:5")

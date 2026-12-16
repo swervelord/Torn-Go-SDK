@@ -367,7 +367,7 @@ func (g *generator) emit(n string, b *bytes.Buffer) {
 		var consts, lines []string
 		for i, x := range a {
 			literal, _ := json.Marshal(x)
-			cn := n + name(fmt.Sprint(x))
+			cn := n + name(signs(fmt.Sprint(x)))
 			if x == nil {
 				continue
 			}
@@ -386,6 +386,17 @@ func (g *generator) emit(n string, b *bytes.Buffer) {
 			fmt.Fprintf(b, "// %sValues returns every known %s value in contract order.\nfunc %sValues()[]%s{return []%s{%s}}\n", n, n, n, n, n, strings.Join(consts, ","))
 		}
 	}
+}
+
+// signs spells out a trailing plus or minus, so "A+" and "A-" get distinct names.
+func signs(s string) string {
+	if v, ok := strings.CutSuffix(s, "+"); ok {
+		return v + " plus"
+	}
+	if v, ok := strings.CutSuffix(s, "-"); ok {
+		return v + " minus"
+	}
+	return s
 }
 func lower(s string) string { return strings.ToLower(s[:1]) + s[1:] }
 func write(path string, data []byte, check bool) {

@@ -245,7 +245,7 @@ func TestKeyLogRewardUidsAndJanuaryShapes(t *testing.T) {
 		t.Fatal(err)
 	}
 	var log models.KeyLogResponse
-	if err := log.UnmarshalJSON([]byte(modern)); err != nil || !log.Log[0].IsCached.Value || log.Log[0].Parameters.Value[0].Value != "false" {
+	if err := log.UnmarshalJSON([]byte(modern)); err != nil || !log.Log[0].IsCached.Value || string(log.Log[0].Parameters.Value[0].Value.RawJSON()) != `"false"` {
 		t.Fatalf("modern %v %+v", err, log)
 	}
 	if err := models.Validate("KeyLogResponse", []byte(old)); err != nil {
